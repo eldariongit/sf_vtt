@@ -328,3 +328,9 @@
 .sfvtt-init-marker.sfvtt-init-set {
   color: #6fcf97;
 }
+
+/* Hide "roll all" / "roll NPCs": they write initiative to the combat and would reorder a hidden tracker */
+.combat-sidebar [data-action="rollAll"],
+.combat-sidebar [data-action="rollNPC"] {
+  display: none !important;
+}

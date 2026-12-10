@@ -61,7 +61,11 @@ class DiceTools extends Application {
         tokenInit = tokenInit + actor.system.attributes.perception.value / 100;
         // Random d10 (0-9)
         tokenInit = tokenInit + Math.floor(Math.random() * 10) / 1000;
-        await combat.setInitiative(combatant.id, tokenInit);
+        if (game.sfvtt.initiative.isVisible()) {
+          await combat.setInitiative(combatant.id, tokenInit);
+        } else {
+          game.sfvtt.initiative.submit(combat, combatant, tokenInit);
+        }
         ui.notifications.info(game.i18n.format("SFVTT.Info.InitiativeSet", { name: token.name, value: tokenInit }));
       }
     });

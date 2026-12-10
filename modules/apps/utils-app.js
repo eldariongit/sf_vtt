@@ -179,7 +179,7 @@ class DiceTools extends Application {
       });      
     });
 
-    // --- Reset All Initiatives (GM only) ---
+    // --- Reset All Initiatives (a.k.a. New round / GM only) ---
     html.find("#reset-initiatives").click(async ev => {
       ev.preventDefault();
       if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.OnlyGMReset"));

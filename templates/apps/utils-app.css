@@ -26,16 +26,55 @@ a.dice-roller-button {
   display: block;
 }
 
-/* Dice roller: short inputs with roll mode buttons on the right */
-.roll-row {
+/* Number inputs with minus/plus buttons; the dice roller adds roll mode buttons on the right */
+.input-row {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.roll-row input[type="number"] {
-  flex: 0 0 3.5em;
-  width: 3.5em;
+/* Same label width in all rows: no word wrap, and the inputs line up */
+.input-row label {
+  flex: 0 0 auto;
+  min-width: 8em;
+  white-space: nowrap;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.stepper input[type="number"] {
+  flex: 0 0 2.8em;
+  width: 2.8em;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepper input[type="number"]::-webkit-inner-spin-button,
+.stepper input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.step-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  line-height: 1;
+  border: 1px solid #888;
+  border-radius: 3px;
+  background: rgba(50, 50, 50, 0.8);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.step-btn:hover {
+  background: rgba(70, 70, 70, 0.9);
 }
 
 .roll-mode-buttons {

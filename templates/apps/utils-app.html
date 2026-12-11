@@ -2,17 +2,25 @@
   <!-- Dice Roller -->
   <form class="resource-manager">
     <h3>Dice Roller</h3>
-    <div class="form-group roll-row">
+    <div class="form-group input-row">
       <label>Number of Dice:</label>
-      <input id="num-dice" type="number" value="5" min="1"/>
+      <div class="stepper">
+        <button type="button" class="step-btn" data-step-target="num-dice" data-step="-1" data-max="20" aria-label="Decrease" title="Decrease">−</button>
+        <input id="num-dice" type="number" value="5" min="1" max="20"/>
+        <button type="button" class="step-btn" data-step-target="num-dice" data-step="1" data-max="20" aria-label="Increase" title="Increase">+</button>
+      </div>
       <div class="roll-mode-buttons">
         <button type="button" class="roll-mode-btn fa-solid icon fa-globe" data-roll-mode="publicroll" aria-pressed="false" aria-label="Public Roll" title="Public Roll"></button>
         <button type="button" class="roll-mode-btn fa-solid icon fa-user-secret" data-roll-mode="gmroll" aria-pressed="false" aria-label="Private GM Roll" title="Private GM Roll"></button>
       </div>
     </div>
-    <div class="form-group roll-row">
+    <div class="form-group input-row">
       <label>Target Value:</label>
-      <input id="target-value" type="number" value="6" min="1"/>
+      <div class="stepper">
+        <button type="button" class="step-btn" data-step-target="target-value" data-step="-1" data-max="10" aria-label="Decrease" title="Decrease">−</button>
+        <input id="target-value" type="number" value="6" min="1" max="10"/>
+        <button type="button" class="step-btn" data-step-target="target-value" data-step="1" data-max="10" aria-label="Increase" title="Increase">+</button>
+      </div>
       <div class="roll-mode-buttons">
         <button type="button" class="roll-mode-btn fa-solid icon fa-eye-slash" data-roll-mode="blindroll" aria-pressed="false" aria-label="Blind GM Roll" title="Blind GM Roll"></button>
         <button type="button" class="roll-mode-btn fa-solid icon fa-user" data-roll-mode="selfroll" aria-pressed="false" aria-label="Self Roll" title="Self Roll"></button>
@@ -26,9 +34,13 @@
   <!-- Initiative Setter -->
   <form class="resource-manager">
     <h3>Initiative Setter</h3>
-    <div class="form-group">
+    <div class="form-group input-row">
       <label>Initiative:</label>
-      <input id="initiative-value" type="number" step="1" />
+      <div class="stepper">
+        <button type="button" class="step-btn" data-step-target="initiative-value" data-step="-1" data-max="15" aria-label="Decrease" title="Decrease">−</button>
+        <input id="initiative-value" type="number" step="1" min="1" max="15"/>
+        <button type="button" class="step-btn" data-step-target="initiative-value" data-step="1" data-max="15" aria-label="Increase" title="Increase">+</button>
+      </div>
     </div>
     <div class="initiative-buttons">
       <button id="set-initiative" type="button" class="resource-btn">Set Initiative</button>

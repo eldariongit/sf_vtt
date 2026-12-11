@@ -105,6 +105,14 @@ class DiceTools extends Application {
       this.setIcon("systems/sf_vtt/assets/icons/fist.png");
     });
 
+    // --- Plus/minus buttons of the number inputs ---
+    html.find(".step-btn").click(ev => {
+      ev.preventDefault();
+      const { stepTarget, step, max } = ev.currentTarget.dataset;
+      const input = html.find(`#${stepTarget}`);
+      input.val(DiceTools.stepValue(parseInt(input.val()), Number(step), Number(max)));
+    });
+
     // --- Roll mode buttons (same stored mode as the chat buttons) ---
     html.find("[data-roll-mode]").click(async ev => {
       ev.preventDefault();
@@ -295,6 +303,12 @@ class DiceTools extends Application {
       this.updateResourceDisplays(html);
       ui.notifications.info(game.i18n.format("SFVTT.Info.WillpowerReset", { name: token.name, total: total }));
     });
+  }
+
+  /** Next value for a plus/minus button: stays within 1..max, an empty field jumps to the nearer limit (1 or max). */
+  static stepValue(current, direction, max) {
+    if (Number.isNaN(current)) return direction < 0 ? 1 : max;
+    return Math.min(max, Math.max(1, current + direction));
   }
 
   /** Applies a roll mode to chat message data the way the chat roll mode buttons do. */

@@ -2,6 +2,7 @@ import { SFVTT } from "./modules/config.js";
 import sfActor from "./modules/objects/sfActor.js";
 import sfCharacterSheet from "./modules/sheets/sfCharacterSheet.js";
 import sfNpcSheet from "./modules/sheets/sfNpcSheet.js";
+import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
 
 Hooks.once("init", async () => {
     console.log(game.i18n.localize("SFVTT.Init.Initializing"));
@@ -10,6 +11,7 @@ Hooks.once("init", async () => {
     CONFIG.SFVTT = SFVTT;
     CONFIG.INIT = true;
     CONFIG.Actor.documentClass = sfActor;
+    game.sfvtt = { initiative: sfvttInit };
 
     // Register the custom sheets and unregister the start sheets
     // Items.unregisterSheet("core", ItemSheet);
@@ -90,6 +92,8 @@ async function markActedHandler(data, {timeout}) {
 }
 
 CONFIG.queries["sf_vtt.markActed"] = markActedHandler;
+
+registerInitiativeHooks();
 
 Hooks.on("hoverToken", (token, hovered) => {
   const preview = document.getElementById("token-hover-preview");

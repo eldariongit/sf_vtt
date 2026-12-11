@@ -105,6 +105,17 @@ class DiceTools extends Application {
       this.setIcon("systems/sf_vtt/assets/icons/fist.png");
     });
 
+    // --- Roll mode buttons (same stored mode as the chat buttons) ---
+    html.find("[data-roll-mode]").click(async ev => {
+      ev.preventDefault();
+      const mode = ev.currentTarget.dataset.rollMode;
+      console.log("DEBUG: dice roller sets roll mode", mode);
+      await game.settings.set("core", "rollMode", mode);
+      this.syncRollMode(html);
+    });
+    this.syncRollMode(html);
+    this.observeChatRollMode(html);
+
     // --- Custom Dice Roller ---
     html.find("#roll-button").click(async ev => {
       ev.preventDefault();
@@ -171,13 +182,15 @@ class DiceTools extends Application {
         <div class="dice-total">` + msg + `</div>
       `;
 
-      // Send to chat
-      ChatMessage.create({
+      // Send to chat with the roll mode that is currently selected (public, private, blind, self)
+      const mode = game.settings.get("core", "rollMode");
+      console.log("DEBUG: dice roller posts with roll mode", mode);
+      ChatMessage.create(DiceTools.applyRollMode({
         user: game.user.id,
         speaker: ChatMessage.getSpeaker(),
         flavor: game.i18n.format("SFVTT.Roll.Flavor", { num: numDice, target: target }),
         content: content
-      });      
+      }, mode));
     });
 
     // --- Reset All Initiatives (a.k.a. New round / GM only) ---
@@ -282,6 +295,44 @@ class DiceTools extends Application {
     });
   }
 
+  /** Applies a roll mode to chat message data the way the chat roll mode buttons do. */
+  static applyRollMode(data, mode) {
+    const gms = () => ChatMessage.getWhisperRecipients("GM").map(u => u.id);
+    data.whisper = [];
+    data.blind = false;
+    if (mode === "gmroll") data.whisper = gms();
+    else if (mode === "blindroll") { data.whisper = gms(); data.blind = true; }
+    else if (mode === "selfroll") data.whisper = [game.user.id];
+    return data;
+  }
+
+  /** Marks the button of the stored roll mode as pressed. */
+  syncRollMode(html) {
+    const mode = game.settings.get("core", "rollMode");
+    html.find("[data-roll-mode]").each((_, el) => {
+      el.setAttribute("aria-pressed", String(el.dataset.rollMode === mode));
+    });
+  }
+
+  /**
+   * Foundry gives no event for roll mode changes, so watch the chat buttons (which are updated on every
+   * change, whoever made it) and follow them. Re-attached when the chat is rendered again.
+   */
+  observeChatRollMode(html) {
+    if (typeof document === "undefined" || typeof MutationObserver === "undefined") return;
+    const attach = () => {
+      this._rollModeObserver?.disconnect();
+      const chatButtons = document.getElementById("roll-privacy");
+      if (!chatButtons) return;
+      this._rollModeObserver = new MutationObserver(() => this.syncRollMode(html));
+      this._rollModeObserver.observe(chatButtons, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+    };
+    if (this._onRenderChat) Hooks.off("renderChatLog", this._onRenderChat);
+    this._onRenderChat = () => { attach(); this.syncRollMode(html); };
+    Hooks.on("renderChatLog", this._onRenderChat);
+    attach();
+  }
+
   /** Adds the tie breakers to the speed and sets it, hidden or visible depending on the current state. */
   async applyInitiative(combat, combatant, token, speed) {
     const attributes = token.actor.system.attributes;
@@ -322,6 +373,8 @@ class DiceTools extends Application {
     if (this._onControlToken) {
       Hooks.off("controlToken", this._onControlToken);
     }
+    if (this._onRenderChat) Hooks.off("renderChatLog", this._onRenderChat);
+    this._rollModeObserver?.disconnect();
     return super.close(options);
   }
 

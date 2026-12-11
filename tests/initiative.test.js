@@ -28,6 +28,7 @@ async function click(button, { visible, dexterity = [3] }) {
         canvas: { tokens: { controlled: tokens } },
         game: {
             i18n: { localize: k => k, format: k => k },
+            settings: { get: () => "publicroll" },
             combat: {
                 getCombatantByToken: id => ({ id: id.replace("t", "c") }),
                 setInitiative: async (id, value) => written.push([id, Math.floor(value)])
@@ -40,7 +41,7 @@ async function click(button, { visible, dexterity = [3] }) {
     app.updateResourceDisplays = () => {};
     app.setIcon = async (_, marked) => icons.push(...marked.map(t => t.id));
     app.activateListeners({
-        find: selector => ({ click: fn => { handlers[selector] = fn; }, val: () => "5" })
+        find: selector => ({ click: fn => { handlers[selector] = fn; }, each() {}, val: () => "5" })
     });
     await handlers[button]({ preventDefault() {} });
     return { written, submitted, icons };

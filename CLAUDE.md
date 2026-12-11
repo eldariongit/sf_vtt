@@ -1,0 +1,21 @@
+@AGENTS.md
+
+# Claude Code notes
+
+AGENTS.md has the repo map, conventions and test workflow. This file adds what is easy to get wrong.
+Folder-specific notes are in `CLAUDE.md` files next to the code (`modules/combat`, `modules/apps`, `templates`, `less`, `tests`).
+
+## Things to know before editing
+- **Foundry v13 only.** Actor sheets are ApplicationV2 (`HandlebarsApplicationMixin`). The tools window (`DiceTools`) is still a V1 `Application` with jQuery and is a classic script, see `modules/apps/CLAUDE.md`.
+- **Foundry cannot run locally.** `npm test` only does static checks plus a few mocked-Foundry tests. Say plainly when behaviour is untested in Foundry, and name any DOM selector or API that comes from memory instead of the docs.
+- **Mixed line endings (LF and CRLF).** Edit with the Edit tool. If you script a multi-line replace, handle `\r\n` and assert that the pattern matched exactly once, otherwise it fails silently.
+- **`sf_vtt.css` is not purely generated.** The sheet styles come from `less/`, but the combat tracker and initiative rules (end of the file) were added by hand. Do not recompile over it, see `less/CLAUDE.md`.
+- `worktrees/` holds stray git worktrees. Ignore it.
+- `.github/copilot-instructions.md` is partly outdated (says there is no `package.json`). Prefer AGENTS.md and the code.
+
+## Hidden initiative (summary)
+Initiatives are hidden each round and revealed by the GM. Details and invariants: `modules/combat/CLAUDE.md`.
+Logging from this feature starts with `DEBUG: `. Keep it until the feature is confirmed stable in play, then remove it by searching for that prefix.
+
+## Git
+Do not commit, push or create branches unless asked. The user commits and merges on `main` themselves.

@@ -189,7 +189,9 @@ class DiceTools extends Application {
         user: game.user.id,
         speaker: ChatMessage.getSpeaker(),
         flavor: game.i18n.format("SFVTT.Roll.Flavor", { num: numDice, target: target }),
-        content: content
+        content: content,
+        // Foundry only hides blind rolls from the roller if the message counts as a roll
+        rolls: [roll]
       }, mode));
     });
 

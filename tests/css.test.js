@@ -42,7 +42,8 @@ function usedClasses() {
 }
 
 // Classes that are legitimately not styled by this system's own CSS.
-const FOUNDRY_CORE = new Set(["sheet", "actor", "window-content", "form-group", "tab", "tabs", "item", "control-tool", "gm-only", "content"]);
+const FOUNDRY_CORE = new Set(["sheet", "actor", "window-content", "form-group", "tab", "tabs", "item", "control-tool", "gm-only", "content",
+    "icon"]); // "icon": Foundry core class for icon buttons (roll mode buttons)
 const FONT_AWESOME = /^(fa|fas|far|fab|fa-[\w-]+)$/;
 // Hooks/markers used by this system's JS or templates that currently have no CSS rule.
 // Remove an entry once it is styled; new entries here should be a conscious decision.

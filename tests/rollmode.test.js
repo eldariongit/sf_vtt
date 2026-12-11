@@ -38,7 +38,7 @@ function load({ mode = "publicroll" } = {}) {
             val: () => "5"
         })
     };
-    return { DiceTools, app, html, handlers, buttons, stored };
+    return { DiceTools, app, html, handlers, buttons, stored, context };
 }
 
 test("applyRollMode sets whisper and blind like the chat roll modes", () => {
@@ -69,4 +69,29 @@ test("the panel follows a mode change made elsewhere (chat buttons)", () => {
     stored.mode = "selfroll";
     app.syncRollMode(html);
     assert.deepEqual(buttons.map(b => b.attrs["aria-pressed"]), ["false", "false", "false", "true"]);
+});
+
+test("a rolled result is posted as a roll message, so Foundry can hide blind rolls from the roller", async () => {
+    const { app, html, handlers, context } = load({ mode: "blindroll" });
+    const created = [];
+    const roll = { dice: [{ results: [{ count: 1 }] }], render: async () => "<div></div>" };
+    context.Roll = class { async evaluate() { return roll; } };
+    context.AudioHelper = { play() {} };
+    context.CONFIG = { sounds: {} };
+    context.$ = () => ({ find: () => ({ remove() {} }), 0: { outerHTML: "<div></div>" } });
+    context.ChatMessage.create = data => created.push(data);
+    context.ChatMessage.getSpeaker = () => ({});
+    app.activateListeners({
+        find: selector => ({
+            click: fn => { handlers[selector] = fn; },
+            each() {},
+            val: () => "5"
+        })
+    });
+    await handlers["#roll-button"]({ preventDefault() {} });
+    assert.equal(created.length, 1);
+    assert.equal(created[0].blind, true);
+    assert.deepEqual(created[0].whisper, ["gm1"]);
+    assert.equal(created[0].rolls.length, 1);
+    assert.equal(created[0].rolls[0], roll);
 });

@@ -54,19 +54,7 @@ class DiceTools extends Application {
           continue;
         }
 
-        const actor = token.actor;
-        // Wits added as tenth
-        let tokenInit = init + actor.system.attributes.wits.value / 10;
-        // Perception added as hundredth
-        tokenInit = tokenInit + actor.system.attributes.perception.value / 100;
-        // Random d10 (0-9)
-        tokenInit = tokenInit + Math.floor(Math.random() * 10) / 1000;
-        if (game.sfvtt.initiative.isVisible()) {
-          await combat.setInitiative(combatant.id, tokenInit);
-        } else {
-          game.sfvtt.initiative.submit(combat, combatant, tokenInit);
-        }
-        ui.notifications.info(game.i18n.format("SFVTT.Info.InitiativeSet", { name: token.name, value: tokenInit }));
+        await this.applyInitiative(combat, combatant, token, init);
       }
     });
 
@@ -78,26 +66,39 @@ class DiceTools extends Application {
       ui.notifications.info(game.i18n.localize("SFVTT.Info.InitiativeRevealed"));
     });
 
-    // Mark selected tokens as blocking this round
+    // Set the speed of the blocking maneuver for every selected token
     html.find("#mark-blocking").click(async ev => {
-        ev.preventDefault();
-        const token = canvas.tokens.controlled[0];
-        if (!token || !token.actor) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.SelectTokenModifyResources"));
+      ev.preventDefault();
+      const combat = game.combat;
+      if (!combat) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.NoActiveCombat"));
 
-        const blockValue = token.actor.system.techniques.block.value;
-        if (blockValue <= 0) return ui.notifications.warn("This combatant has not learned block.");
+      const selected = canvas.tokens.controlled;
+      if (!selected.length) {
+        return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.SelectAtLeastOneToken"));
+      }
 
-        // Calculate block speed: dexterity + 4
-        const blockSpeed = token.actor.system.attributes.dexterity.value + 4;
-        
-        // Set the initiative input field and trigger the set-initiative button
-        html.find("#initiative-value").val(blockSpeed);
-        html.find("#set-initiative").click();
-        
-        // Also mark the blocking icon
-        this.setIcon("systems/sf_vtt/assets/icons/block.png");
+      // Read once: the icon below is only for all to see if initiatives already are
+      const visible = game.sfvtt.initiative.isVisible();
+      const blockers = [];
+      for (let token of selected) {
+        const combatant = combat.getCombatantByToken(token.id);
+        if (!combatant) {
+          ui.notifications.warn(game.i18n.format("SFVTT.NotInCombat", { name: token.name }));
+          continue;
+        }
+        if (token.actor.system.techniques.block.value <= 0) {
+          ui.notifications.warn(`${token.name} has not learned block.`);
+          continue;
+        }
+
+        // Block speed: dexterity + 4
+        await this.applyInitiative(combat, combatant, token, token.actor.system.attributes.dexterity.value + 4);
+        blockers.push(token);
+      }
+
+      if (visible && blockers.length) await this.setIcon("systems/sf_vtt/assets/icons/block.png", blockers);
     });
-    
+
     // Mark selected tokens as having acted this round
     html.find("#mark-acted").click(async ev => {
       ev.preventDefault();
@@ -281,6 +282,20 @@ class DiceTools extends Application {
     });
   }
 
+  /** Adds the tie breakers to the speed and sets it, hidden or visible depending on the current state. */
+  async applyInitiative(combat, combatant, token, speed) {
+    const attributes = token.actor.system.attributes;
+    // Wits added as tenth, perception as hundredth, random d10 (0-9) as thousandth
+    const value = speed + attributes.wits.value / 10 + attributes.perception.value / 100
+      + Math.floor(Math.random() * 10) / 1000;
+    if (game.sfvtt.initiative.isVisible()) {
+      await combat.setInitiative(combatant.id, value);
+    } else {
+      game.sfvtt.initiative.submit(combat, combatant, value);
+    }
+    ui.notifications.info(game.i18n.format("SFVTT.Info.InitiativeSet", { name: token.name, value }));
+  }
+
   updateResourceDisplays(html) {
     const token = canvas.tokens.controlled[0];
     if (!token || !token.actor) {
@@ -297,9 +312,8 @@ class DiceTools extends Application {
     html.find("#chi-display").text(`${chi.current}/${chi.total}`);
     html.find("#willpower-display").text(`${willpower.current}/${willpower.total}`);
 
-    // Disable mark-blocking button if combatant hasn't learned block
-    const blockValue = token.actor.system.techniques.block.value;
-    const isBlockDisabled = blockValue <= 0;
+    // Disable mark-blocking button if no selected combatant has learned block
+    const isBlockDisabled = canvas.tokens.controlled.every(t => !(t.actor?.system.techniques.block.value > 0));
     html.find("#mark-blocking").prop("disabled", isBlockDisabled);
   }
 
@@ -311,11 +325,11 @@ class DiceTools extends Application {
     return super.close(options);
   }
 
-  async setIcon(actedIcon) {
+  async setIcon(actedIcon, tokens) {
     const combat = game.combat;
     if (!combat) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.NoActiveCombat"));
 
-    const selected = canvas.tokens.controlled;
+    const selected = tokens ?? canvas.tokens.controlled;
     if (!selected.length) {
       return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.SelectAtLeastOneToken"));
     }

@@ -22,10 +22,12 @@
       <label>Initiative:</label>
       <input id="initiative-value" type="number" step="1" />
     </div>
-    <button id="set-initiative" type="button" class="resource-btn">Set Initiative</button>
+    <div class="initiative-buttons">
+      <button id="set-initiative" type="button" class="resource-btn">Set Initiative</button>
+      <button id="mark-blocking" type="button" class="resource-btn" title="Set the speed of the block maneuver for the selected tokens">Block</button>
+    </div>
     <div class="initiative-buttons">
       <button id="mark-acted" type="button" class="resource-btn" title="Mark selected tokens as having acted this round">Acted</button>
-      <button id="mark-blocking" type="button" class="resource-btn" title="Mark selected tokens as blocking this round">Blocking</button>
     </div>
   </form>
 

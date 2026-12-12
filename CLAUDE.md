@@ -11,7 +11,7 @@ Folder-specific notes are in `CLAUDE.md` files next to the code (`modules/combat
 - **Mixed line endings (LF and CRLF).** Edit with the Edit tool. If you script a multi-line replace, handle `\r\n` and assert that the pattern matched exactly once, otherwise it fails silently.
 - **`sf_vtt.css` is not purely generated.** The sheet styles come from `less/`, but the combat tracker and initiative rules (end of the file) were added by hand. Do not recompile over it, see `less/CLAUDE.md`.
 - `worktrees/` holds stray git worktrees. Ignore it.
-- `.github/copilot-instructions.md` is partly outdated (says there is no `package.json`). Prefer AGENTS.md and the code.
+- `.github/copilot-instructions.md` only points to AGENTS.md. Keep the agent instructions there, not in two places.
 
 ## Hidden initiative (summary)
 Initiatives are hidden each round and revealed by the GM. Details and invariants: `modules/combat/CLAUDE.md`.

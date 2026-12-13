@@ -1,0 +1,10 @@
+<div class="background-item">
+    <label for="background-name">{{localize 'sf.details.name'}}</label>
+    <input id="background-name" type="text" name="name" value="{{item.name}}">
+    <label for="background-level">{{localize 'SFVTT.Background.Level'}}</label>
+    <input id="background-level" type="number" name="system.level" value="{{system.level}}" min="1" max="5">
+    {{#each levels as |level|}}
+        <label for="background-description-{{level.number}}">{{localize 'SFVTT.Background.Level'}} {{level.number}}</label>
+        <textarea id="background-description-{{level.number}}" name="system.descriptions.{{level.key}}">{{level.description}}</textarea>
+    {{/each}}
+</div>

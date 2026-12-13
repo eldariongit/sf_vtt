@@ -119,18 +119,67 @@
         // grid-template-rows: repeat(1, 1fr);
     //}
 
-    .sheet-character-backgrounds {
+    .sheet-backgrounds {
         display: grid;
-        grid-template-columns: 40% 10% 40% 10%;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16px;
+    }
 
-        .input-wrapper {
-            flex: 1;
-            margin-right: 8px;
-        }
+    .sheet-background {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 30px;
+    }
 
-        .input-line {
-            width: 100%;
+    .sheet-background-name {
+        flex: 1;
+        min-width: 0;
+        color: #000;
+    }
+
+    .sheet-background-dot {
+        flex: 0 0 14px;
+        width: 14px;
+        height: 14px;
+        min-height: 0;
+        padding: 0;
+        border: 1px solid #000;
+        border-radius: 50%;
+        background: #fff;
+
+        &.filled {
+            background: #000;
         }
+    }
+
+    .sheet-background-delete {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        min-height: 0;
+        padding: 0;
+        margin-left: 4px;
+    }
+
+    .sheet-backgrounds-heading {
+        position: relative;
+    }
+
+    .sheet-backgrounds-tools {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 4px;
+    }
+
+    .sheet-background-tool {
+        width: 28px;
+        height: 28px;
+        min-height: 0;
+        padding: 0;
     }
 
     .sheet-character-items {
@@ -374,5 +423,17 @@
         .charImg {
             flex: 0 0 auto;
         }
+    }
+}
+
+.sf_vtt.sheet.item.backgroundSheet {
+    .background-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    textarea {
+        min-height: 48px;
     }
 }

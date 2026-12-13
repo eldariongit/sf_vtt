@@ -1,4 +1,11 @@
 {
+  "Item": {
+    "types": [ "background" ],
+    "background": {
+      "level": 1,
+      "descriptions": { "level1": "", "level2": "", "level3": "", "level4": "", "level5": "" }
+    }
+  },
   "Actor": {
     "types": [
       "Fighter",

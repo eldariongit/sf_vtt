@@ -1,22 +1,5 @@
 <div>
-    <div class="sheet-character-singleHeading">
-		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.backgrounds'}}</div>
-	</div>
-
-    <div class="sheet-character-backgrounds">
-        {{#each system.backgrounds as |background key|}}
-            <div class="sheet-cell white-background black-color dataGroup"
-                    data-name="system.backgrounds.{{key}}.name" data-value="{{background.name}}">
-                <div class="input-wrapper {{#if (eq background.name '') }}show-underline{{/if}}">
-                    <input type="text" name="system.backgrounds.{{key}}.name" value="{{background.name}}" class="input-line emptyBox inputdata">
-                </div>
-            </div>
-            <div class="sheet-cell white-background black-color dataGroup"
-                    data-name="system.backgrounds.{{key}}.value" data-value="{{background.value}}">
-                <input type="number" name="system.backgrounds.{{key}}.value" value="{{background.value}}" class="input-number emptyBox inputdata">
-            </div>
-		{{/each}}
-    </div>
+    <div>{{> "systems/sf_vtt/templates/partials/sheet-backgrounds.hbs" }}</div>
 
     <div class="sheet-separator"></div>
 

@@ -115,7 +115,7 @@ test("every <label for> has a matching id in the same template", () => {
 
 test("form field names under system.* exist in template.json", () => {
     // Partials are only included by the Fighter sheet; NPC templates live under templates/sheets/npc.
-    const schemaPaths = type => Object.keys(flatten(schema.Actor[type])).map(p => `system.${p}`);
+    const schemaPaths = data => Object.keys(flatten(data)).map(p => `system.${p}`);
     const toRegex = name => new RegExp("^" + name.split(/\{\{[^}]*\}\}/)
         .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[^.]+") + "$");
 
@@ -123,7 +123,8 @@ test("form field names under system.* exist in template.json", () => {
     for (const f of templateFiles()) {
         const type = f.startsWith("templates/sheets/npc/") ? "NPC" : "Fighter";
         if (!f.startsWith("templates/sheets/") && !f.startsWith("templates/partials/")) continue;
-        const paths = schemaPaths(type);
+        const isItem = f.startsWith("templates/sheets/item/");
+        const paths = schemaPaths(isItem ? schema.Item.background : schema.Actor[type]);
         const src = stripHtmlComments(stripHbsComments(read(f)));
         for (const [, name] of src.matchAll(/<(?:input|select|textarea)[^>]*\sname="(system\.[^"]+)"/g)) {
             const re = toRegex(name);

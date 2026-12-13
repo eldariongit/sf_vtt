@@ -1,3 +1,5 @@
+import { captureViewState, restoreViewState } from "./viewState.js";
+
 const api = foundry.applications.api;
 const sheets = foundry.applications.sheets;
 
@@ -63,6 +65,12 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
     }
 
     /** @Override */
+    async _preRender(context, options) {
+        await super._preRender(context, options);
+        this._viewState = captureViewState(this.element);
+    }
+
+    /** @Override */
     _onRender(context, options) {
         const tabs = new foundry.applications.ux.Tabs({
             navSelector: ".tabs", contentSelector: ".content", initial: "tab1"
@@ -86,6 +94,7 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
 
         // Restore active tab after rendering
         this._restoreActiveTab();
+        restoreViewState(this.element, this._viewState);
     }
 
     _restoreActiveTab() {

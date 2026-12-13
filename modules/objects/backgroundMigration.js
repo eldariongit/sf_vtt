@@ -1,7 +1,7 @@
 // One-time port of the old actor fields to background items. The old fields are kept as a backup.
 
-import { BACKGROUND_TYPE, legacyBackgrounds, planMigration } from "./backgrounds.js";
-import { ensureBackgroundLibrary } from "./backgroundLibrary.js";
+import { BACKGROUND_TYPE, legacyBackgrounds, planIcons, planMigration } from "./backgrounds.js";
+import { RULE_BACKGROUNDS, ensureBackgroundLibrary } from "./backgroundLibrary.js";
 
 const FLAG = "backgroundsMigrated";
 
@@ -13,21 +13,35 @@ async function migrateActor(actor, library) {
     const { create, update } = planMigration(legacy, existing);
 
     if (create.length) {
-        await actor.createEmbeddedDocuments("Item", create.map(({ name, level }) => ({
-            name,
-            type: BACKGROUND_TYPE,
-            system: { level, descriptions: library.find(i => i.name === name)?.system.descriptions ?? {} }
-        })));
+        await actor.createEmbeddedDocuments("Item", create.map(({ name, level }) => {
+            const entry = library.find(i => i.name === name);
+            return { name, img: entry?.img, type: BACKGROUND_TYPE, system: { level, descriptions: entry?.system.descriptions ?? {} } };
+        }));
     }
     if (update.length) await actor.updateEmbeddedDocuments("Item", update);
     await actor.setFlag("sf_vtt", FLAG, true);
     console.log("DEBUG: backgrounds migrated", actor.name, { created: create.length, updated: update.length });
 }
 
+/** Libraries and actors created before an icon existed still show the default one. */
+async function updateIcons(pack, library) {
+    const ruleIcons = new Map(RULE_BACKGROUNDS.map(b => [b.name, b.img]));
+    const updates = planIcons(library, ruleIcons);
+    if (updates.length && !pack.locked) await Item.updateDocuments(updates, { pack: pack.collection });
+
+    // Actors take the library's icon, so the GM's own icons count too
+    const icons = new Map(library.map(i => [i.name, updates.find(u => u._id === i.id)?.img ?? i.img]));
+    for (const actor of game.actors) {
+        const owned = planIcons(actor.items.filter(i => i.type === BACKGROUND_TYPE), icons);
+        if (owned.length) await actor.updateEmbeddedDocuments("Item", owned);
+    }
+}
+
 /** Runs on the active GM's client only. */
 export async function setUpBackgrounds() {
     if (!game.users.activeGM?.isSelf) return;
-    const library = await (await ensureBackgroundLibrary()).getDocuments();
+    const pack = await ensureBackgroundLibrary();
+    const library = await pack.getDocuments();
 
     // Base actors first: unlinked tokens inherit their items
     const pending = game.actors.filter(a => !a.getFlag("sf_vtt", FLAG));
@@ -41,4 +55,6 @@ export async function setUpBackgrounds() {
             await migrateActor(token.actor, library);
         }
     }
+
+    await updateIcons(pack, library);
 }

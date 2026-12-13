@@ -7,18 +7,19 @@ const LIBRARY_NAME = "sf-backgrounds";
 export const LIBRARY_ID = `world.${LIBRARY_NAME}`;
 
 export const RULE_BACKGROUNDS = [
-    { name: "Allies", descriptions: ["One friend who helps now and then", "Two friends who will back you up", "A few reliable allies, one with some influence", "Several capable allies", "A strong circle that stands by you in real danger"] },
-    { name: "Backing", descriptions: ["A small local sponsor", "A sponsor with some money and contacts", "A well-known backer covering your costs", "A powerful organisation supports you", "A backer with worldwide reach"] },
-    { name: "Contacts", descriptions: ["One useful source of information", "Sources in two different areas", "A solid network in your city", "Informants in many countries", "Someone to ask almost anywhere"] },
-    { name: "Fame", descriptions: ["Known in your neighbourhood", "Known on the local fight scene", "Known nationwide to fight fans", "Recognised in many countries", "A household name"] },
-    { name: "Manager", descriptions: ["An amateur who books small fights", "Knows the local promoters", "An experienced manager with good bookings", "Opens doors to major tournaments", "One of the best in the business"] },
-    { name: "Resources", descriptions: ["Little savings, modest living", "A steady middle income", "Comfortable, can afford travel", "Wealthy", "Extremely rich"] },
-    { name: "Sensei", descriptions: ["A teacher of modest skill", "A competent teacher of your style", "A respected master", "A renowned master with rare techniques", "A legend of your style"] },
-    { name: "Staff", descriptions: ["One helper", "A small team of two or three", "A trained team for daily needs", "A large staff with specialists", "A whole organisation works for you"] }
+    { name: "Allies", "img": "systems/sf_vtt/assets/icons/allies.png", descriptions: ["One friend who helps now and then", "Two friends who will back you up", "A few reliable allies, one with some influence", "Several capable allies", "A strong circle that stands by you in real danger"] },
+    { name: "Backing", "img": "systems/sf_vtt/assets/icons/backing.png", descriptions: ["A small local sponsor", "A sponsor with some money and contacts", "A well-known backer covering your costs", "A powerful organisation supports you", "A backer with worldwide reach"] },
+    { name: "Contacts", "img": "icons/svg/item-bag.svg", descriptions: ["One useful source of information", "Sources in two different areas", "A solid network in your city", "Informants in many countries", "Someone to ask almost anywhere"] },
+    { name: "Fame", "img": "icons/svg/item-bag.svg", descriptions: ["Known in your neighbourhood", "Known on the local fight scene", "Known nationwide to fight fans", "Recognised in many countries", "A household name"] },
+    { name: "Manager", "img": "icons/svg/item-bag.svg", descriptions: ["An amateur who books small fights", "Knows the local promoters", "An experienced manager with good bookings", "Opens doors to major tournaments", "One of the best in the business"] },
+    { name: "Resources", "img": "systems/sf_vtt/assets/icons/resources.png", descriptions: ["Little savings, modest living", "A steady middle income", "Comfortable, can afford travel", "Wealthy", "Extremely rich"] },
+    { name: "Sensei", "img": "systems/sf_vtt/assets/icons/sensei.png", descriptions: ["A teacher of modest skill", "A competent teacher of your style", "A respected master", "A renowned master with rare techniques", "A legend of your style"] },
+    { name: "Staff", "img": "icons/svg/item-bag.svg", descriptions: ["One helper", "A small team of two or three", "A trained team for daily needs", "A large staff with specialists", "A whole organisation works for you"] }
 ];
 
-const itemData = ({ name, descriptions }) => ({
+const itemData = ({ name, img, descriptions }) => ({
     name,
+    img,
     type: BACKGROUND_TYPE,
     system: { level: 1, descriptions: Object.fromEntries(descriptions.map((text, i) => [`level${i + 1}`, text])) }
 });

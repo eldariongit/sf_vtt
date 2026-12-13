@@ -2,6 +2,8 @@
 
 export const BACKGROUND_TYPE = "background";
 export const MAX_LEVEL = 5;
+// Foundry's icon for items without an own one
+export const DEFAULT_ICON = "icons/svg/item-bag.svg";
 
 export const clampLevel = level => Math.min(MAX_LEVEL, Math.max(1, Math.trunc(level) || 1));
 
@@ -25,6 +27,14 @@ export function planMigration(legacy, existing) {
         else if (item.level !== entry.level) update.push({ _id: item.id, "system.level": entry.level });
     }
     return { create, update };
+}
+
+/** Updates for items that still have the default icon; icons maps item names to images. */
+export function planIcons(items, icons) {
+    return items
+        .filter(item => item.img === DEFAULT_ICON)
+        .map(item => ({ _id: item.id, img: icons.get(item.name) }))
+        .filter(update => update.img && update.img !== DEFAULT_ICON);
 }
 
 /** Template context for the list on the actor sheets. */

@@ -40,9 +40,7 @@
         <div class="tab" data-tab="tab3" data-group="primary-tabs">
             {{> "systems/sf_vtt/templates/partials/character-sheet-items.hbs" }}
         </div>
-        <div class="tab" data-tab="tab4" data-group="primary-tabs">
-            {{> "systems/sf_vtt/templates/partials/character-sheet-background.hbs" }}
-        </div>
+        <div class="tab" data-tab="tab4" data-group="primary-tabs">{{> "systems/sf_vtt/templates/partials/character-sheet-background.hbs" }}</div>
         {{#if (not actor.limited)}}
             <div class="tab" data-tab="tab5" data-group="primary-tabs">
                 {{> "systems/sf_vtt/templates/partials/character-sheet-settings.hbs" }}

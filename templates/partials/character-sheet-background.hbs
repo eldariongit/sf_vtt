@@ -97,14 +97,5 @@
 
     <div class="sheet-separator"></div>
 
-    <div class="sheet-character-singleHeading">
-		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.notes'}}</div>
-	</div>
-
-    <div class="sheet-cell white-background black-color dataGroup">
-        <textarea name="system.notes" value="{{system.notes}}" class="input-area">{{system.notes}}</textarea>
-    </div>
-    <div>
-        <img class="charImg" src="{{actor.img}}" data-edit="img" data-action="editImage" title="{{actor.name}}">
-    </div>
+    <div>{{> "systems/sf_vtt/templates/partials/sheet-bio.hbs" }}</div>
 </div>

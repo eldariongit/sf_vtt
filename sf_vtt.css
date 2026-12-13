@@ -280,6 +280,19 @@
   width: 130px;
   object-fit: contain;
 }
+.sf_vtt.sheet.characterSheet .sheet-bio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sf_vtt.sheet.characterSheet .sheet-bio .input-area {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+}
+.sf_vtt.sheet.characterSheet .sheet-bio .charImg {
+  flex: 0 0 auto;
+}
 
 .combat-sidebar .combat-tracker .combatant.active {
   background: transparent !important;

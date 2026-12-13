@@ -82,7 +82,11 @@
           "background3": { "value": 0, "max": 5, "name": "" },
           "background4": { "value": 0, "max": 5, "name": "" },
           "background5": { "value": 0, "max": 5, "name": "" },
-          "background6": { "value": 0, "max": 5, "name": "" }
+          "background6": { "value": 0, "max": 5, "name": "" },
+          "background7": { "value": 0, "max": 5, "name": "" },
+          "background8": { "value": 0, "max": 5, "name": "" },
+          "background9": { "value": 0, "max": 5, "name": "" },
+          "background10": { "value": 0, "max": 5, "name": "" }
       },
       "techniques": {
         "punch": { "value": 0, "max": 8, "label": "sf.techniques.punch" },

@@ -121,8 +121,16 @@
 
     .sheet-character-backgrounds {
         display: grid;
-        grid-template-columns: 23% 10% 23% 10% 23% 10%;
-        grid-template-rows: repeat(2, 1fr);
+        grid-template-columns: 40% 10% 40% 10%;
+
+        .input-wrapper {
+            flex: 1;
+            margin-right: 8px;
+        }
+
+        .input-line {
+            width: 100%;
+        }
     }
 
     .sheet-character-items {

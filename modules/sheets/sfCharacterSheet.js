@@ -1,4 +1,6 @@
 import { captureViewState, restoreViewState } from "./viewState.js";
+import { backgroundActions } from "./backgroundActions.js";
+import { BACKGROUND_TYPE, backgroundRows } from "../objects/backgrounds.js";
 
 const api = foundry.applications.api;
 const sheets = foundry.applications.sheets;
@@ -10,7 +12,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
         tag: "form",
         classes: [ "sf_vtt", "sheet", "actor", "characterSheet"],
         actions: {
-
+            ...backgroundActions
         },
         form: {
             submitOnChange: true,
@@ -64,6 +66,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
             system: baseData.document.system,
             effects: baseData.document.effects,
             items: baseData.document.items,
+            backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
             config: CONFIG.SFVTT
         }
 

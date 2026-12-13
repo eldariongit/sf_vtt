@@ -19,3 +19,6 @@ Logging from this feature starts with `DEBUG: `. Keep it until the feature is co
 
 ## Git
 Do not commit, push or create branches unless asked. The user commits and merges on `main` themselves.
+
+## Backgrounds
+Backgrounds are embedded items of type `background`. The old actor fields `system.backgrounds` stay in `template.json` only as the source of the migration (`modules/objects/backgroundMigration.js`) and as a backup. Do not show or edit them; remove them only when the user says the migration is verified.

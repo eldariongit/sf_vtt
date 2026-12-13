@@ -2,6 +2,8 @@ import { SFVTT } from "./modules/config.js";
 import sfActor from "./modules/objects/sfActor.js";
 import sfCharacterSheet from "./modules/sheets/sfCharacterSheet.js";
 import sfNpcSheet from "./modules/sheets/sfNpcSheet.js";
+import sfBackgroundSheet from "./modules/sheets/sfBackgroundSheet.js";
+import { setUpBackgrounds } from "./modules/objects/backgroundMigration.js";
 import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
 
 Hooks.once("init", async () => {
@@ -24,6 +26,10 @@ Hooks.once("init", async () => {
     })
     DocumentSheetConfig.registerSheet(Actor, "sf_vtt", sfNpcSheet, {
         types: ["NPC"], makeDefault: false, label: "SFVTT.SheetClassNpc"
+    })
+
+    DocumentSheetConfig.registerSheet(Item, "sf_vtt", sfBackgroundSheet, {
+        types: ["background"], makeDefault: true, label: "SFVTT.SheetClassBackground"
     })
 
     // Load all partial Handlebar Files
@@ -81,6 +87,7 @@ Hooks.once("ready", () => {
     }
 
     // GM-only stuff
+    setUpBackgrounds().catch(err => console.error("DEBUG: background setup failed", err));
 });
 
 async function markActedHandler(data, {timeout}) {
@@ -137,6 +144,7 @@ function preloadHandlebarsTemplates() {
      const templatePaths = [
         "systems/sf_vtt/templates/partials/character-sheet-background.hbs",
         "systems/sf_vtt/templates/partials/sheet-bio.hbs",
+        "systems/sf_vtt/templates/partials/sheet-backgrounds.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-combat.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-items.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-settings.hbs",

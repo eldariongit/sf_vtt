@@ -1,7 +1,7 @@
 {
   "id": "sf_vtt",
   "title": "Street Fighter",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "A Street Fighter skeleton for Foundry VTT.",
   "authors": [
     {

@@ -121,8 +121,16 @@
 
     .sheet-character-backgrounds {
         display: grid;
-        grid-template-columns: 23% 10% 23% 10% 23% 10%;
-        grid-template-rows: repeat(2, 1fr);
+        grid-template-columns: 40% 10% 40% 10%;
+
+        .input-wrapper {
+            flex: 1;
+            margin-right: 8px;
+        }
+
+        .input-line {
+            width: 100%;
+        }
     }
 
     .sheet-character-items {
@@ -350,5 +358,21 @@
         height: 200px;
         width: 130px;
         object-fit: contain;
+    }
+
+    .sheet-bio {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+
+        .input-area {
+            flex: 1;
+            min-width: 0;
+            resize: none;
+        }
+
+        .charImg {
+            flex: 0 0 auto;
+        }
     }
 }

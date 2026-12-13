@@ -89,8 +89,14 @@
 }
 .sf_vtt.sheet.characterSheet .sheet-character-backgrounds {
   display: grid;
-  grid-template-columns: 23% 10% 23% 10% 23% 10%;
-  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: 40% 10% 40% 10%;
+}
+.sf_vtt.sheet.characterSheet .sheet-character-backgrounds .input-wrapper {
+  flex: 1;
+  margin-right: 8px;
+}
+.sf_vtt.sheet.characterSheet .sheet-character-backgrounds .input-line {
+  width: 100%;
 }
 .sf_vtt.sheet.characterSheet .sheet-character-items {
   display: grid;
@@ -279,6 +285,19 @@
   height: 200px;
   width: 130px;
   object-fit: contain;
+}
+.sf_vtt.sheet.characterSheet .sheet-bio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sf_vtt.sheet.characterSheet .sheet-bio .input-area {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+}
+.sf_vtt.sheet.characterSheet .sheet-bio .charImg {
+  flex: 0 0 auto;
 }
 
 .combat-sidebar .combat-tracker .combatant.active {

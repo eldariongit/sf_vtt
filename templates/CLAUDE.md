@@ -6,3 +6,4 @@
 - Labels use `{{localize ...}}` keys from `lang/en.json`. Keep both in sync (`tests/i18n.test.js`).
 - Element ids must be unique per template. In `apps/utils-app.html` they are also used by the click handlers.
 - The Character and NPC sheets duplicate some markup (`sheets/npc/main.hbs` vs `partials/character-sheet-*.hbs`). Check whether a change belongs in both.
+- A `{{> ...}}` call that stands alone on an indented line indents every output line of the partial, including line breaks inside a textarea value. Partials with a textarea (`sheet-bio.hbs`, shared by both sheets) are called on the same line as their wrapper; `tests/notes.test.js` checks this.

@@ -136,6 +136,7 @@ Hooks.on("hoverToken", (token, hovered) => {
 function preloadHandlebarsTemplates() {
      const templatePaths = [
         "systems/sf_vtt/templates/partials/character-sheet-background.hbs",
+        "systems/sf_vtt/templates/partials/sheet-bio.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-combat.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-items.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-settings.hbs",

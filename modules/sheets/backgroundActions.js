@@ -1,12 +1,19 @@
 // Click actions of the background list, shared by both actor sheets. `this` is the sheet.
 
 import { BACKGROUND_TYPE } from "../objects/backgrounds.js";
+import { LIBRARY_ID } from "../objects/backgroundLibrary.js";
 
 const itemOf = (sheet, target) => sheet.actor.items.get(target.dataset.itemId);
 
 export const backgroundActions = {
     openBackground(event, target) {
         itemOf(this, target)?.sheet.render(true);
+    },
+
+    openBackgroundLibrary() {
+        const library = game.packs.get(LIBRARY_ID);
+        if (!library) return ui.notifications.warn(game.i18n.localize("SFVTT.Background.NoLibrary"));
+        library.render(true);
     },
 
     async addBackground() {

@@ -22,3 +22,4 @@ Do not commit, push or create branches unless asked. The user commits and merges
 
 ## Backgrounds
 Backgrounds are embedded items of type `background`. The old actor fields `system.backgrounds` stay in `template.json` only as the source of the migration (`modules/objects/backgroundMigration.js`) and as a backup. Do not show or edit them; remove them only when the user says the migration is verified.
+- Sheet overrides of Foundry render hooks (`_preRender`, `_onRender`) must call `super`. Skipping it silently removed drag and drop from the actor sheets (`tests/sheets.test.js`).

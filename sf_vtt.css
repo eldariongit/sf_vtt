@@ -124,8 +124,22 @@
   padding: 0;
   margin-left: 4px;
 }
-.sf_vtt.sheet.characterSheet .sheet-background-add {
-  margin-top: 4px;
+.sf_vtt.sheet.characterSheet .sheet-backgrounds-heading {
+  position: relative;
+}
+.sf_vtt.sheet.characterSheet .sheet-backgrounds-tools {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 4px;
+}
+.sf_vtt.sheet.characterSheet .sheet-background-tool {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
 }
 .sf_vtt.sheet.item.backgroundSheet .background-item {
   display: flex;

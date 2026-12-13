@@ -4,6 +4,7 @@
 import { BACKGROUND_TYPE } from "./backgrounds.js";
 
 const LIBRARY_NAME = "sf-backgrounds";
+export const LIBRARY_ID = `world.${LIBRARY_NAME}`;
 
 export const RULE_BACKGROUNDS = [
     { name: "Allies", descriptions: ["One friend who helps now and then", "Two friends who will back you up", "A few reliable allies, one with some influence", "Several capable allies", "A strong circle that stands by you in real danger"] },
@@ -24,7 +25,7 @@ const itemData = ({ name, descriptions }) => ({
 
 /** GM only: returns the library, creating and filling it if needed. */
 export async function ensureBackgroundLibrary() {
-    const pack = game.packs.get(`world.${LIBRARY_NAME}`)
+    const pack = game.packs.get(LIBRARY_ID)
         ?? await foundry.documents.collections.CompendiumCollection.createCompendium({
             type: "Item", name: LIBRARY_NAME, label: game.i18n.localize("SFVTT.Background.Library")
         });

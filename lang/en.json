@@ -8,6 +8,8 @@
   "TYPES.Item.background": "Background",
   "SFVTT.Background.Add": "Add background",
   "SFVTT.Background.New": "New background",
+  "SFVTT.Background.OpenLibrary": "Open background library",
+  "SFVTT.Background.NoLibrary": "The background library does not exist yet. The GM has to open the world first.",
   "SFVTT.Background.Delete": "Delete background",
   "SFVTT.Background.Level": "Level",
   "SFVTT.Background.Library": "SF Backgrounds",

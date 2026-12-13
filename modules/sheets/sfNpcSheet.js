@@ -74,7 +74,10 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
     }
 
     /** @Override */
-    _onRender(context, options) {
+    async _onRender(context, options) {
+        // Foundry binds drag and drop here (and locks fields of read-only sheets)
+        await super._onRender(context, options);
+
         const tabs = new foundry.applications.ux.Tabs({
             navSelector: ".tabs", contentSelector: ".content", initial: "tab1"
         });

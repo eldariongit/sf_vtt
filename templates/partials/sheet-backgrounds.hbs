@@ -1,5 +1,9 @@
-<div class="sheet-character-singleHeading">
+<div class="sheet-character-singleHeading sheet-backgrounds-heading">
     <div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.backgrounds'}}</div>
+    <div class="sheet-backgrounds-tools">
+        <button type="button" class="sheet-background-tool icon fa-solid fa-book" data-action="openBackgroundLibrary" title="{{localize 'SFVTT.Background.OpenLibrary'}}" aria-label="{{localize 'SFVTT.Background.OpenLibrary'}}"></button>
+        <button type="button" class="sheet-background-tool" data-action="addBackground" title="{{localize 'SFVTT.Background.Add'}}" aria-label="{{localize 'SFVTT.Background.Add'}}">+</button>
+    </div>
 </div>
 
 <div class="sheet-backgrounds">
@@ -13,4 +17,3 @@
         </div>
     {{/each}}
 </div>
-<button type="button" class="sheet-background-add" data-action="addBackground">{{localize 'SFVTT.Background.Add'}}</button>

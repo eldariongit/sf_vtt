@@ -50,7 +50,15 @@
     .sheet-character-details2 {
         display: grid;
         grid-template-columns: auto auto;
-        grid-template-rows: repeat(2, 1fr);
+    };
+
+    .sheet-character-details1.sheet-single-row {
+        grid-template-rows: auto;
+    };
+
+    // Attributes belong to the skills and combat tabs only
+    .sheet:has(> .content > .tab:is([data-tab="tab3"], [data-tab="tab4"], [data-tab="tab5"]).active) > .sheet-attribute-block {
+        display: none;
     };
 
     .sheet-character-exp {

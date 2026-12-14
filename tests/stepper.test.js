@@ -30,8 +30,10 @@ function step(field, direction, start) {
             return {
                 click: fn => { if (selector === ".step-btn") click = fn; },
                 each() {},
+                on() {},
+                text() {},
                 val: v => {
-                    if (v === undefined) return input.value;
+                    if (v === undefined) return input?.value;
                     input.value = v;
                 }
             };

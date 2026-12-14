@@ -111,7 +111,11 @@ class DiceTools extends Application {
       const { stepTarget, step, max } = ev.currentTarget.dataset;
       const input = html.find(`#${stepTarget}`);
       input.val(DiceTools.stepValue(parseInt(input.val()), Number(step), Number(max)));
+      this.updateRollLabel(html);
     });
+
+    html.find("#num-dice, #target-value").on("input change", () => this.updateRollLabel(html));
+    this.updateRollLabel(html);
 
     // --- Roll mode buttons (same stored mode as the chat buttons) ---
     html.find("[data-roll-mode]").click(async ev => {
@@ -127,8 +131,7 @@ class DiceTools extends Application {
     // --- Custom Dice Roller ---
     html.find("#roll-button").click(async ev => {
       ev.preventDefault();
-      const numDice = parseInt(html.find("#num-dice").val()) || 1;
-      const target = parseInt(html.find("#target-value").val()) || 1;
+      const { numDice, target } = DiceTools.rollValues(html);
 
       // Perform the roll
       const roll = await new Roll(`${numDice}d10cs>=${target}df=1`).evaluate();
@@ -309,6 +312,19 @@ class DiceTools extends Application {
   static stepValue(current, direction, max) {
     if (Number.isNaN(current)) return direction < 0 ? 1 : max;
     return Math.min(max, Math.max(1, current + direction));
+  }
+
+  /** What the dice roller is going to roll; an empty field counts as 1. */
+  static rollValues(html) {
+    return {
+      numDice: parseInt(html.find("#num-dice").val()) || 1,
+      target: parseInt(html.find("#target-value").val()) || 1
+    };
+  }
+
+  updateRollLabel(html) {
+    const { numDice, target } = DiceTools.rollValues(html);
+    html.find("#roll-button").text(game.i18n.format("SFVTT.Roll.Button", { num: numDice, target }));
   }
 
   /** Applies a roll mode to chat message data the way the chat roll mode buttons do. */

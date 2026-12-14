@@ -38,6 +38,7 @@
   "SFVTT.Roll.SuccessSingular": "success",
   "SFVTT.Roll.SuccessPlural": "successes",
   "SFVTT.Roll.Flavor": "{num}d10 vs {target}",
+  "SFVTT.Roll.Button": "Roll {num}d10 vs {target}",
   "SFVTT.Init.Initializing": "SFVTT | Initializing Street Fighter Core system",
   "SFVTT.Init.ReadyGM": "SF_VTT | Ready. GM status:",
   "SFVTT.Attributes.Test": "Test!",

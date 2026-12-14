@@ -35,6 +35,8 @@ function load({ mode = "publicroll" } = {}) {
         find: selector => ({
             click: fn => { handlers[selector] = fn; },
             each: fn => { if (selector === "[data-roll-mode]") buttons.forEach((b, i) => fn(i, b)); },
+            on() {},
+            text() {},
             val: () => "5"
         })
     };
@@ -85,6 +87,8 @@ test("a rolled result is posted as a roll message, so Foundry can hide blind rol
         find: selector => ({
             click: fn => { handlers[selector] = fn; },
             each() {},
+            on() {},
+            text() {},
             val: () => "5"
         })
     });

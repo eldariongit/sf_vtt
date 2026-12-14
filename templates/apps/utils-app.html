@@ -56,39 +56,39 @@
   <!-- Resource Manager -->
   <div class="resource-manager">
     <h3>Resource Manager</h3>
-    <div class="resource-group">
+    <div class="form-group input-row">
       <label>Health:</label>
-      <div class="resource-buttons">
-        <button id="health-decrease" type="button" class="resource-btn">−</button>
+      <div class="stepper">
+        <button id="health-decrease" type="button" class="resource-step" aria-label="Decrease" title="Decrease">−</button>
         <span id="health-display" class="resource-value">0/0</span>
-        <button id="health-increase" type="button" class="resource-btn">+</button>
-        <button id="health-reset" type="button" class="resource-btn reset">Reset</button>
+        <button id="health-increase" type="button" class="resource-step" aria-label="Increase" title="Increase">+</button>
       </div>
     </div>
-    <div class="resource-group">
+    <div class="form-group input-row">
       <label>Chi:</label>
-      <div class="resource-buttons">
-        <button id="chi-decrease" type="button" class="resource-btn">−</button>
+      <div class="stepper">
+        <button id="chi-decrease" type="button" class="resource-step" aria-label="Decrease" title="Decrease">−</button>
         <span id="chi-display" class="resource-value">0/0</span>
-        <button id="chi-increase" type="button" class="resource-btn">+</button>
-        <button id="chi-reset" type="button" class="resource-btn reset">Reset</button>
+        <button id="chi-increase" type="button" class="resource-step" aria-label="Increase" title="Increase">+</button>
       </div>
     </div>
-    <div class="resource-group">
+    <div class="form-group input-row">
       <label>Willpower:</label>
-      <div class="resource-buttons">
-        <button id="willpower-decrease" type="button" class="resource-btn">−</button>
+      <div class="stepper">
+        <button id="willpower-decrease" type="button" class="resource-step" aria-label="Decrease" title="Decrease">−</button>
         <span id="willpower-display" class="resource-value">0/0</span>
-        <button id="willpower-increase" type="button" class="resource-btn">+</button>
-        <button id="willpower-reset" type="button" class="resource-btn reset">Reset</button>
+        <button id="willpower-increase" type="button" class="resource-step" aria-label="Increase" title="Increase">+</button>
       </div>
+    </div>
+    <div class="resource-actions">
+      <button id="resources-reset" type="button" class="resource-btn" title="Reset health, chi and willpower of the selected token">Reset</button>
     </div>
   </div>
 
-  <hr />
-
   <!-- GM tools -->
   {{#if isGM}}
+  <hr />
+
   <div class="reset-initiatives">
     <h3>Combat Management</h3>
     <button id="reveal-initiative" type="button" class="gm-only">Reveal Initiative</button>

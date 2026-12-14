@@ -270,38 +270,22 @@ class DiceTools extends Application {
 
     html.find("#health-increase").click(resourceHandler("health", 1));
     html.find("#health-decrease").click(resourceHandler("health", -1));
-    html.find("#health-reset").click(async (ev) => {
-      ev.preventDefault();
-      const token = canvas.tokens.controlled[0];
-      if (!token || !token.actor) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.PleaseSelectToken"));
-      const total = token.actor.system.resources.health.total;
-      await token.actor.update({ "system.resources.health.current": total });
-      this.updateResourceDisplays(html);
-      ui.notifications.info(game.i18n.format("SFVTT.Info.HealthReset", { name: token.name, total: total }));
-    });
-
     html.find("#chi-increase").click(resourceHandler("chi", 1));
     html.find("#chi-decrease").click(resourceHandler("chi", -1));
-    html.find("#chi-reset").click(async (ev) => {
-      ev.preventDefault();
-      const token = canvas.tokens.controlled[0];
-      if (!token || !token.actor) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.PleaseSelectToken"));
-      const total = token.actor.system.resources.chi.total;
-      await token.actor.update({ "system.resources.chi.current": total });
-      this.updateResourceDisplays(html);
-      ui.notifications.info(game.i18n.format("SFVTT.Info.ChiReset", { name: token.name, total: total }));
-    });
 
     html.find("#willpower-increase").click(resourceHandler("willpower", 1));
     html.find("#willpower-decrease").click(resourceHandler("willpower", -1));
-    html.find("#willpower-reset").click(async (ev) => {
+
+    // Back to the permanent values, all three at once
+    html.find("#resources-reset").click(async (ev) => {
       ev.preventDefault();
       const token = canvas.tokens.controlled[0];
       if (!token || !token.actor) return ui.notifications.warn(game.i18n.localize("SFVTT.Utils.PleaseSelectToken"));
-      const total = token.actor.system.resources.willpower.total;
-      await token.actor.update({ "system.resources.willpower.current": total });
+      const changes = Object.fromEntries(["health", "chi", "willpower"].map(resource =>
+        [`system.resources.${resource}.current`, token.actor.system.resources[resource].total]));
+      await token.actor.update(changes);
       this.updateResourceDisplays(html);
-      ui.notifications.info(game.i18n.format("SFVTT.Info.WillpowerReset", { name: token.name, total: total }));
+      ui.notifications.info(game.i18n.format("SFVTT.Info.ResourcesReset", { name: token.name }));
     });
   }
 

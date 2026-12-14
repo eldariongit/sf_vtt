@@ -60,7 +60,9 @@ a.dice-roller-button {
   margin: 0;
 }
 
-.step-btn {
+.step-btn,
+.resource-step {
+  flex: 0 0 24px;
   width: 24px;
   height: 24px;
   padding: 0;
@@ -73,7 +75,8 @@ a.dice-roller-button {
   cursor: pointer;
 }
 
-.step-btn:hover {
+.step-btn:hover,
+.resource-step:hover {
   background: rgba(70, 70, 70, 0.9);
 }
 
@@ -115,25 +118,6 @@ a.dice-roller-button {
   font-size: 0.95rem;
 }
 
-.resource-group {
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.resource-group label {
-  min-width: 70px;
-  font-weight: 500;
-}
-
-.resource-buttons {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 1;
-}
-
 .resource-btn {
   padding: 4px 8px;
   min-width: 30px;
@@ -146,13 +130,15 @@ a.dice-roller-button {
   transition: background-color 0.2s;
 }
 
-.initiative-buttons {
+.initiative-buttons,
+.resource-actions {
   display: flex;
   gap: 6px;
   margin-top: 6px;
 }
 
-.initiative-buttons .resource-btn {
+.initiative-buttons .resource-btn,
+.resource-actions .resource-btn {
   flex: 1;
   min-width: 70px;
 }
@@ -161,15 +147,14 @@ a.dice-roller-button {
   background: rgba(70, 70, 70, 0.9);
 }
 
-.resource-btn.reset {
-  min-width: auto;
-  padding: 4px 6px;
-  font-size: 0.85rem;
-}
-
+/* Dark backdrop: white numbers are unreadable on the light window */
 .resource-value {
-  min-width: 50px;
+  min-width: 4.5em;
+  height: 24px;
+  line-height: 24px;
   text-align: center;
   font-weight: bold;
+  border-radius: 3px;
+  background: rgba(50, 50, 50, 0.8);
   color: #fff;
 }

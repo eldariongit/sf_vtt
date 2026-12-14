@@ -25,16 +25,17 @@ function openWindow() {
     const app = new DiceTools();
 
     const texts = {};
+    const clicks = {};
     let writes = 0;
     const html = {
         find: selector => ({
-            click() {}, each() {}, on() {}, prop() {}, val: () => "5",
+            click(fn) { clicks[selector] = fn; }, each() {}, on() {}, prop() {}, val: () => "5",
             text(value) { texts[selector] = value; if (selector === "#health-display") writes++; }
         })
     };
     app.activateListeners(html);
     return {
-        app, html, actor,
+        app, html, actor, clicks,
         fire: (name, doc) => (hooks[name] ?? []).forEach(fn => fn(doc)),
         health: () => texts["#health-display"],
         writes: () => writes
@@ -78,4 +79,16 @@ test("rendering again does not add listeners, and closing removes them", () => {
     const before = writes();
     for (const [hook, doc] of [...CHANGES, ["controlToken"]]) fire(hook, doc);
     assert.equal(writes(), before);
+});
+
+test("one reset button fills health, chi and willpower of the selected token in one update", async () => {
+    const { actor, clicks } = openWindow();
+    const updates = [];
+    actor.update = async data => updates.push({ ...data });
+    await clicks["#resources-reset"]({ preventDefault() {} });
+    assert.deepEqual(updates, [{
+        "system.resources.health.current": 10,
+        "system.resources.chi.current": 10,
+        "system.resources.willpower.current": 10
+    }]);
 });

@@ -26,11 +26,8 @@ class DiceTools extends Application {
     // Update resource displays when the app opens or re-renders
     this.updateResourceDisplays(html);
 
-    // Update resource displays when a token is selected
-    this._onControlToken = () => {
-      if (this._html) this.updateResourceDisplays(this._html);
-    };
-    Hooks.on("controlToken", this._onControlToken);
+    // ...and whenever another token is selected or a selected one changes
+    this.followSelectedTokens();
 
     html.find("#set-initiative").click(async ev => {
       ev.preventDefault();
@@ -400,11 +397,30 @@ class DiceTools extends Application {
     html.find("#mark-blocking").prop("disabled", isBlockDisabled);
   }
 
+  /**
+   * Keeps the resource manager current. Values are also edited on the character sheet and the token bars:
+   * linked tokens report that as an actor update, unlinked ones through their token or actor delta.
+   */
+  followSelectedTokens() {
+    this.unfollowSelectedTokens();
+    const refresh = () => { if (this._html) this.updateResourceDisplays(this._html); };
+    const refreshIf = matches => (...args) => { if (canvas.tokens.controlled.some(t => matches(t, ...args))) refresh(); };
+    this._resourceHooks = {
+      controlToken: refresh,
+      updateActor: refreshIf((token, actor) => token.actor?.id === actor.id),
+      updateToken: refreshIf((token, document) => token.id === document.id),
+      updateActorDelta: refreshIf((token, delta) => token.id === delta.parent?.id)
+    };
+    for (const [name, fn] of Object.entries(this._resourceHooks)) Hooks.on(name, fn);
+  }
+
+  unfollowSelectedTokens() {
+    for (const [name, fn] of Object.entries(this._resourceHooks ?? {})) Hooks.off(name, fn);
+  }
+
   close(options) {
     // Clean up hooks when app closes
-    if (this._onControlToken) {
-      Hooks.off("controlToken", this._onControlToken);
-    }
+    this.unfollowSelectedTokens();
     if (this._onRenderChat) Hooks.off("renderChatLog", this._onRenderChat);
     this._rollModeObserver?.disconnect();
     return super.close(options);

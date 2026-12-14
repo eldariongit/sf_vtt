@@ -10,8 +10,8 @@ const ALLIES = "systems/sf_vtt/assets/icons/allies.png";
 
 const doc = (id, name, img, type = "background") => ({ id, name, img, type, system: { level: 1, descriptions: {} } });
 
-function mockFoundry({ library = [], actorItems = [] } = {}) {
-    const calls = { created: [], library: [], actor: [] };
+function mockFoundry({ library = [], actorItems = [], seeded = RULE_BACKGROUNDS.map(b => b.name) } = {}) {
+    const calls = { created: [], library: [], actor: [], seeded };
     const actor = {
         name: "Ryu",
         system: {},
@@ -21,7 +21,7 @@ function mockFoundry({ library = [], actorItems = [] } = {}) {
     };
     const pack = {
         collection: "world.sf-backgrounds",
-        getIndex: async () => ({ size: library.length }),
+        getIndex: async () => new Map(library.map(i => [i.id, i])),
         getDocuments: async () => library
     };
     globalThis.game = {
@@ -29,7 +29,11 @@ function mockFoundry({ library = [], actorItems = [] } = {}) {
         users: { activeGM: { isSelf: true } },
         actors: [actor],
         scenes: [],
-        i18n: { localize: key => key }
+        i18n: { localize: key => key },
+        settings: {
+            get: () => calls.seeded,
+            set: async (_, __, value) => { calls.seeded = value; }
+        }
     };
     globalThis.Item = {
         createDocuments: async data => calls.created.push(...data),
@@ -66,4 +70,18 @@ test("every icon shipped with the system exists", () => {
     for (const { name, img } of RULE_BACKGROUNDS) {
         if (img.startsWith("systems/sf_vtt/")) assert.ok(existsSync(img.replace("systems/sf_vtt/", "")), `${name}: ${img}`);
     }
+});
+
+test("rule backgrounds added to the system later get into an existing library", async () => {
+    const [first, ...others] = RULE_BACKGROUNDS;
+    const calls = mockFoundry({ library: [doc("a", first.name, first.img)], seeded: [] });
+    await ensureBackgroundLibrary();
+    assert.deepEqual(calls.created.map(i => i.name), others.map(b => b.name));
+    assert.deepEqual(calls.seeded, RULE_BACKGROUNDS.map(b => b.name));
+});
+
+test("entries the GM removed or renamed do not come back", async () => {
+    const calls = mockFoundry({ library: [doc("a", "Homebrew", DEFAULT)] });
+    await ensureBackgroundLibrary();
+    assert.deepEqual(calls.created, []);
 });

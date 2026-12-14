@@ -4,10 +4,12 @@ import sfCharacterSheet from "./modules/sheets/sfCharacterSheet.js";
 import sfNpcSheet from "./modules/sheets/sfNpcSheet.js";
 import sfBackgroundSheet from "./modules/sheets/sfBackgroundSheet.js";
 import { setUpBackgrounds } from "./modules/objects/backgroundMigration.js";
+import { registerBackgroundSettings } from "./modules/objects/backgroundLibrary.js";
 import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
 
 Hooks.once("init", async () => {
     console.log(game.i18n.localize("SFVTT.Init.Initializing"));
+    registerBackgroundSettings();
 
     // Setting up the global configuration object
     CONFIG.SFVTT = SFVTT;

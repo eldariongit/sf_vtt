@@ -181,7 +181,8 @@
       "showExtendedSkills": "Show extended abilities",
       "showLanguages": "Show languages",
       "showWeaponTechniques": "Show weapon techniques",
-      "showSkillExperience": "Show ability experience"
+      "showSkillExperience": "Show ability experience",
+      "restoreTab": "Remember the last open tab"
     },
     "combos": "Combos",
     "techniquesAbilities": "Techniques & Abilities"

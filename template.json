@@ -182,7 +182,8 @@
         "showExtendedSkills": { "value": true, "label": "sf.settings.showExtendedSkills" },
         "showLanguages": { "value": true, "label": "sf.settings.showLanguages" },
         "showWeaponTechniques": { "value": true, "label": "sf.settings.showWeaponTechniques" },
-        "showSkillExperience": { "value": true, "label": "sf.settings.showSkillExperience" }
+        "showSkillExperience": { "value": true, "label": "sf.settings.showSkillExperience" },
+        "restoreTab": { "value": false, "label": "sf.settings.restoreTab" }
       }
     },
 

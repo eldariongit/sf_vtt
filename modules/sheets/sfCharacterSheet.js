@@ -100,7 +100,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
                 const tabName = $(e.currentTarget).data('tab');
                 if (tabName) {
                     this._activeTab = tabName;
-                    sessionStorage.setItem(`activeTab-${this.actor.id}`, tabName);
+                    sessionStorage.setItem(this._tabStorageKey, tabName);
                 }
             })
         }
@@ -110,9 +110,25 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
         restoreViewState(this.element, this._viewState);
     }
 
+    get _tabStorageKey() {
+        return `activeTab-${this.actor.id}`;
+    }
+
+    /** Chosen per character on the settings tab. */
+    get _remembersTab() {
+        return !!this.actor.system.settings.restoreTab?.value;
+    }
+
+    /** @Override */
+    _onClose(options) {
+        super._onClose(options);
+        // Foundry reuses the sheet instance, so it has to forget the tab itself
+        if (!this._remembersTab) this._activeTab = undefined;
+    }
+
     _restoreActiveTab() {
-        // Try to get from memory or sessionStorage
-        const tabName = this._activeTab || sessionStorage.getItem(`activeTab-${this.id}`);
+        // In memory while the sheet lives, in sessionStorage across page reloads
+        const tabName = this._activeTab || (this._remembersTab ? sessionStorage.getItem(this._tabStorageKey) : null);
         if (!tabName) {
             return;
         }

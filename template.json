@@ -3,6 +3,7 @@
     "types": [ "background" ],
     "background": {
       "level": 1,
+      "info": "",
       "descriptions": { "level1": "", "level2": "", "level3": "", "level4": "", "level5": "" }
     }
   },

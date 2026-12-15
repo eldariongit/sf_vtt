@@ -9,7 +9,7 @@
 <div class="sheet-backgrounds">
     {{#each backgrounds as |background|}}
         <div class="sheet-background black-color dataGroup" {{#if background.tooltip}}data-tooltip="{{background.tooltip}}"{{/if}}>
-            <a class="sheet-background-name" data-action="openBackground" data-item-id="{{background.id}}">{{background.name}}</a>
+            <a class="sheet-background-name" data-action="openBackground" data-item-id="{{background.id}}">{{background.label}}</a>
             {{#each background.dots as |dot|}}
                 <button type="button" class="sheet-background-dot {{#if dot.filled}}filled{{/if}}" data-action="setBackgroundLevel" data-item-id="{{background.id}}" data-level="{{dot.level}}" aria-label="{{dot.level}}"></button>
             {{/each}}

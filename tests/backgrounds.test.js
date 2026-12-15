@@ -41,3 +41,10 @@ test("every rule background has a unique name and five short descriptions", () =
         for (const line of descriptions) assert.ok(line.length > 0 && line.length <= 80, `${name}: ${line}`);
     }
 });
+
+test("the information is added to the name in parentheses, never as empty parentheses", () => {
+    const item = (id, name, info) => ({ id, name, system: { level: 1, info, descriptions: {} } });
+    const rows = backgroundRows([item("a", "Backing", "Shadaloo"), item("b", "Fame", ""), item("c", "Staff", "   "), item("d", "Sensei", undefined)]);
+    assert.deepEqual(rows.map(r => r.label), ["Backing (Shadaloo)", "Fame", "Sensei", "Staff"]);
+    assert.deepEqual(rows.map(r => r.name), ["Backing", "Fame", "Sensei", "Staff"]);
+});

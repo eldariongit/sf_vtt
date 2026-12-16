@@ -44,6 +44,7 @@
   "SFVTT.Background.Library": "SF Backgrounds",
   "SFVTT.Background.Unnamed": "Unnamed",
   "SFVTT.Tools": "Tools",
+  "SFVTT.Date": "Date",
   "SFVTT.Utils.PleaseEnterValidNumber": "Please enter a valid number.",
   "SFVTT.Utils.NoActiveCombat": "No active combat.",
   "SFVTT.Utils.SelectAtLeastOneToken": "Please select at least one token.",

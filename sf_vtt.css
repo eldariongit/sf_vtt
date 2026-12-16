@@ -155,6 +155,94 @@
 .sf_vtt.sheet.item.backgroundSheet textarea {
   min-height: 48px;
 }
+.sf_vtt.sheet.characterSheet .sheet-maneuvers-heading {
+  position: relative;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuvers-tools {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: flex;
+  min-height: 48px;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver-tool {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: auto 0;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuvers {
+  display: flex;
+  flex-direction: column;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver-name {
+  flex: 1;
+  min-width: 0;
+  color: #000;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver-values {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver-tags {
+  flex: 1;
+  min-width: 0;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver-delete {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+}
+.sf-maneuver-tooltip {
+  max-width: 420px;
+  text-align: left;
+}
+.sf-maneuver-tooltip p {
+  margin: 0 0 0.4em 0;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-values {
+  display: grid;
+  grid-template-columns: 5em 1fr 1fr 4.5em;
+  gap: 4px;
+  align-items: center;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-values .wide {
+  grid-column: span 2;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-modifiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-modifier {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sf_vtt.sheet.item.maneuverSheet .maneuver-costs {
+  display: grid;
+  grid-template-columns: auto 4.5em auto 4.5em;
+  gap: 4px 8px;
+  align-items: center;
+}
+.sf_vtt.sheet.item.maneuverSheet textarea {
+  min-height: 160px;
+  resize: vertical;
+}
 .sf_vtt.sheet.characterSheet .sheet-character-items {
   display: grid;
   grid-template-columns: auto auto;

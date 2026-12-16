@@ -1,10 +1,29 @@
 {
   "Item": {
-    "types": [ "background" ],
+    "types": [ "background", "maneuver" ],
     "background": {
       "level": 1,
       "info": "",
       "descriptions": { "level1": "", "level2": "", "level3": "", "level4": "", "level5": "" }
+    },
+    "maneuver": {
+      "speed": { "attribute": "", "fixed": 0 },
+      "damage": { "attribute": "", "bonus": "", "fixed": 0 },
+      "move": { "base": "none", "fixed": 0 },
+      "modifiers": {
+        "aerial": false,
+        "crouching": false,
+        "knockdown": false,
+        "aerialKnockdown": false,
+        "knockback": false,
+        "abortable": false,
+        "sustainedHold": false,
+        "extraDamageRolls": false,
+        "moveAfterAttack": false
+      },
+      "cost": { "chi": 0, "willpower": 0 },
+      "description": "",
+      "rules": ""
     }
   },
   "Actor": {

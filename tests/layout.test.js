@@ -31,3 +31,17 @@ test("the attributes block is hidden on every tab but the first and second", () 
         assert.deepEqual([...rule[1].matchAll(/data-tab="(tab\d)"/g)].map(m => m[1]), ["tab3", "tab4", "tab5"], file);
     }
 });
+
+test("both actor sheets list maneuver items below the old maneuver fields", () => {
+    for (const file of ["templates/partials/character-sheet-combat.hbs", "templates/sheets/npc/main.hbs"]) {
+        const src = read(file);
+        const oldList = src.indexOf("system.maneuvers.{{key}}.special");
+        const newList = src.indexOf("sheet-maneuvers.hbs");
+        const combos = src.indexOf("sf.combos");
+        assert.ok(oldList > 0 && newList > oldList && newList < combos, file);
+    }
+    for (const file of ["modules/sheets/sfCharacterSheet.js", "modules/sheets/sfNpcSheet.js"]) {
+        assert.match(read(file), /maneuverItems: maneuversOf\(/, file);
+        assert.match(read(file), /\.\.\.maneuverActions/, file);
+    }
+});

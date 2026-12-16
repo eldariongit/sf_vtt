@@ -3,6 +3,7 @@ import sfActor from "./modules/objects/sfActor.js";
 import sfCharacterSheet from "./modules/sheets/sfCharacterSheet.js";
 import sfNpcSheet from "./modules/sheets/sfNpcSheet.js";
 import sfBackgroundSheet from "./modules/sheets/sfBackgroundSheet.js";
+import sfManeuverSheet from "./modules/sheets/sfManeuverSheet.js";
 import { setUpBackgrounds } from "./modules/objects/backgroundMigration.js";
 import { registerBackgroundSettings } from "./modules/objects/backgroundLibrary.js";
 import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
@@ -32,6 +33,9 @@ Hooks.once("init", async () => {
 
     DocumentSheetConfig.registerSheet(Item, "sf_vtt", sfBackgroundSheet, {
         types: ["background"], makeDefault: true, label: "SFVTT.SheetClassBackground"
+    })
+    DocumentSheetConfig.registerSheet(Item, "sf_vtt", sfManeuverSheet, {
+        types: ["maneuver"], makeDefault: true, label: "SFVTT.SheetClassManeuver"
     })
 
     // Load all partial Handlebar Files
@@ -147,6 +151,7 @@ function preloadHandlebarsTemplates() {
         "systems/sf_vtt/templates/partials/character-sheet-background.hbs",
         "systems/sf_vtt/templates/partials/sheet-bio.hbs",
         "systems/sf_vtt/templates/partials/sheet-backgrounds.hbs",
+        "systems/sf_vtt/templates/partials/sheet-maneuvers.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-combat.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-items.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-settings.hbs",

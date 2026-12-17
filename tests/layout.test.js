@@ -45,3 +45,12 @@ test("both actor sheets list maneuver items below the old maneuver fields", () =
         assert.match(read(file), /\.\.\.maneuverActions/, file);
     }
 });
+
+test("read-only sheets show no border around their fields", () => {
+    for (const file of ["sf_vtt.css", "less/character_sheet.less"]) {
+        const rule = read(file).match(/textarea:disabled\s*\{([^}]*)\}/);
+        assert.ok(rule, `${file}: no rule for disabled fields`);
+        assert.match(rule[1], /border-color:\s*transparent/, file);
+        assert.match(rule[1], /outline:\s*none/, file);
+    }
+});

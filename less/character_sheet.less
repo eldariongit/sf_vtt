@@ -555,3 +555,14 @@
         min-height: 48px;
     }
 }
+
+/* Read-only sheets (observers): Foundry draws a border around disabled fields. */
+.sf_vtt.sheet {
+    input:disabled:not([type="checkbox"]),
+    select:disabled,
+    textarea:disabled {
+        border-color: transparent;
+        outline: none;
+        box-shadow: none;
+    }
+}

@@ -7,7 +7,7 @@
 
 <div class="sheet-maneuvers">
     {{#each maneuverItems as |maneuver|}}
-        <div class="sheet-maneuver black-color dataGroup" {{#if maneuver.tooltip}}data-tooltip="{{maneuver.tooltip}}" data-tooltip-class="sf-maneuver-tooltip"{{/if}}>
+        <div class="sheet-maneuver black-color dataGroup" data-item-id="{{maneuver.id}}" draggable="{{#if @root.editable}}true{{else}}false{{/if}}" {{#if maneuver.tooltip}}data-tooltip="{{maneuver.tooltip}}" data-tooltip-class="sf-maneuver-tooltip"{{/if}}>
             <a class="sheet-maneuver-name" data-action="openManeuver" data-item-id="{{maneuver.id}}">{{maneuver.name}}</a>
             <span class="sheet-maneuver-values">{{maneuver.speed}} / {{maneuver.damage}} / {{maneuver.move}}</span>
             <span class="sheet-maneuver-tags">{{maneuver.tags}}</span>

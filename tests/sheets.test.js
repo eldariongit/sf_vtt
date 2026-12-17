@@ -18,7 +18,7 @@ for (const name of ["sfCharacterSheet", "sfNpcSheet"]) {
         const { default: Sheet } = await import(`../modules/sheets/${name}.js`);
         const sheet = new Sheet();
         sheet.actor = { id: "a0", system: { settings: {} } };
-        sheet.element = { querySelectorAll: () => [], querySelector: () => null };
+        sheet.element = { querySelectorAll: () => [], querySelector: () => null, addEventListener() {} };
         const context = { name };
         await sheet._onRender(context, {});
         assert.ok(parentRenders.includes(context));
@@ -53,7 +53,7 @@ async function openSheet(restoreTab, sheet) {
         click() { shown = tab; listeners[tab]?.({ currentTarget: this }); }
     }));
     globalThis.$ = element => ({ data: () => element.tab });
-    sheet.element = { querySelectorAll: selector => (selector === ".tabs .item" ? buttons : []), querySelector: () => null };
+    sheet.element = { querySelectorAll: selector => (selector === ".tabs .item" ? buttons : []), querySelector: () => null, addEventListener() {} };
     sheet.form = { querySelector: () => ({ querySelector: selector => buttons.find(b => selector.includes(b.tab)) }) };
     await sheet._onRender({}, {});
     return { sheet, shown: () => shown, open: tab => buttons.find(b => b.tab === tab).click() };
@@ -92,11 +92,11 @@ test("the + button creates a maneuver on the actor and opens it, read-only sheet
     globalThis.game = { i18n: { localize: k => k } };
     const sheet = editable => ({
         isEditable: editable,
-        actor: { createEmbeddedDocuments: async (kind, data) => { created.push([kind, ...data]); return [{ sheet: { render: force => opened.push(force) } }]; } }
+        actor: { items: [{ type: "maneuver", name: "Old", sort: 30 }], createEmbeddedDocuments: async (kind, data) => { created.push([kind, ...data]); return [{ sheet: { render: force => opened.push(force) } }]; } }
     });
     await maneuverActions.addManeuver.call(sheet(false));
     assert.deepEqual(created, []);
     await maneuverActions.addManeuver.call(sheet(true));
-    assert.deepEqual(created, [["Item", { name: "SFVTT.Maneuver.New", type: "maneuver" }]]);
+    assert.deepEqual(created, [["Item", { name: "SFVTT.Maneuver.New", type: "maneuver", sort: 40 }]]);
     assert.deepEqual(opened, [true]);
 });

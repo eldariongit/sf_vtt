@@ -155,6 +155,15 @@
 .sf_vtt.sheet.item.backgroundSheet textarea {
   min-height: 48px;
 }
+.sf_vtt.sheet.characterSheet .sheet-maneuver[draggable="true"] {
+  cursor: grab;
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver.drop-before {
+  box-shadow: 0 -2px 0 var(--sf-color);
+}
+.sf_vtt.sheet.characterSheet .sheet-maneuver.drop-after {
+  box-shadow: 0 2px 0 var(--sf-color);
+}
 .sf_vtt.sheet.characterSheet .sheet-maneuvers-heading {
   position: relative;
 }

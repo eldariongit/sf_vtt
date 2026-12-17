@@ -435,6 +435,18 @@
 }
 
 .sf_vtt.sheet.characterSheet {
+    .sheet-maneuver[draggable="true"] {
+        cursor: grab;
+    }
+
+    .sheet-maneuver.drop-before {
+        box-shadow: 0 -2px 0 var(--sf-color);
+    }
+
+    .sheet-maneuver.drop-after {
+        box-shadow: 0 2px 0 var(--sf-color);
+    }
+
     .sheet-maneuvers-heading {
         position: relative;
     }

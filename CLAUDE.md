@@ -26,3 +26,4 @@ Backgrounds are embedded items of type `background`. The old actor fields `syste
 
 ## Maneuvers
 Maneuvers are being moved to embedded items of type `maneuver` (`modules/objects/maneuvers.js`, sheet `sfManeuverSheet`). The old fields `system.maneuvers` and their rows stay on both actor sheets, the new list sits directly below; players move their maneuvers by hand. There is no automatic migration on purpose. Remove the old fields only when the user says so.
+The order of the maneuver items is the item `sort` value (equal values by name), changed by drag and drop on the sheet and set to the end for new items (`dropManeuver` in `modules/sheets/maneuverSupport.js`). The drop handler `_onDropItem` and the drag data come from memory of the v13 API, not from the docs.

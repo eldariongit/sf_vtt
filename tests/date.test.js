@@ -22,10 +22,11 @@ function openLauncher({ isGM, stored = "" }) {
     const html = { find: element };
     const context = vm.createContext({
         Application: class { activateListeners() {} getData() { return {}; } },
-        Hooks: { once: (name, fn) => { hooks[name] = fn; } },
+        Hooks: { once: (name, fn) => { hooks[name] = fn; }, on() {} },
         foundry: {},
         game: {
             user: { isGM },
+            actors: [],
             i18n: { lang: "en", localize: k => k },
             settings: {
                 register: (scope, key, config) => { settings[`${scope}.${key}`] = config; },

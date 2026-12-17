@@ -7,6 +7,14 @@ Hooks.once("init", () => {
     default: "",
     onChange: () => game.diceToolsButton?.showDate()
   });
+
+  // Keep a player's character buttons current
+  Hooks.on("createActor", () => game.diceToolsButton?.refreshCharacters());
+  Hooks.on("deleteActor", () => game.diceToolsButton?.refreshCharacters());
+  Hooks.on("updateActor", (actor, changes) => {
+    // Not for every health change
+    if (Object.keys(changes).some(key => /name|img|ownership/.test(key))) game.diceToolsButton?.refreshCharacters();
+  });
 });
 
 class DiceToolsButton extends Application {
@@ -31,7 +39,17 @@ class DiceToolsButton extends Application {
   getData(options) {
     const data = super.getData(options);
     data.isGM = game.user.isGM;
+    // The GM owns every actor, so the list is for players only
+    data.characters = data.isGM ? [] : game.actors
+      .filter(actor => actor.isOwner)
+      .map(({ id, name, img }) => ({ id, name, img }))
+      .sort((a, b) => a.name.localeCompare(b.name));
     return data;
+  }
+
+  /** Renders the window again for players. The GM has no buttons but may be typing a date. */
+  refreshCharacters() {
+    if (!game.user.isGM) this.render(false);
   }
 
   /** "2026-03-14" as readable text; empty if there is no date. */
@@ -68,7 +86,13 @@ class DiceToolsButton extends Application {
       game.settings.set("sf_vtt", "gameDate", value);
     });
 
-    html.find("button").click(() => {
+    // The window grows and shrinks with the number of characters
+    this.setPosition?.({ height: "auto" });
+    html.find(".launcher-character").click(ev => {
+      game.actors.get(ev.currentTarget.dataset.actorId)?.sheet.render(true);
+    });
+
+    html.find(".launcher-button").click(() => {
       if (!game.diceTools) {
         game.diceTools = new DiceTools();
       } 

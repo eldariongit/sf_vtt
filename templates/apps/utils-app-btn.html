@@ -1,5 +1,16 @@
 <div class="dice-tools-launcher">
-  <button style="width:100%;height:100%">
+  {{#if isGM}}
+    <input type="date" class="launcher-date" name="gameDate" aria-label="{{localize 'SFVTT.Date'}}">
+  {{else}}
+    <div class="launcher-date"></div>
+  {{/if}}
+  <button type="button" class="launcher-button">
     <i class="fas fa-dice"></i>
   </button>
+  {{#each characters}}
+    <button type="button" class="launcher-character" data-actor-id="{{id}}" title="{{name}}">
+      <img src="{{img}}" alt="">
+      <span>{{name}}</span>
+    </button>
+  {{/each}}
 </div>

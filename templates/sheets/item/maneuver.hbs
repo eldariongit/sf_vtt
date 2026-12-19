@@ -1,0 +1,55 @@
+<div class="maneuver-item">
+    <label for="maneuver-name">{{localize 'sf.details.name'}}</label>
+    <input id="maneuver-name" type="text" name="name" value="{{item.name}}">
+
+    <div class="maneuver-values">
+        <label for="maneuver-speed-attribute">{{localize 'SFVTT.Maneuver.Speed'}}</label>
+        <select id="maneuver-speed-attribute" class="wide" name="system.speed.attribute">
+            {{#each options.speedAttributes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <input id="maneuver-speed-fixed" type="number" name="system.speed.fixed" value="{{system.speed.fixed}}" title="{{localize 'SFVTT.Maneuver.Fixed'}}" aria-label="{{localize 'SFVTT.Maneuver.Fixed'}}">
+
+        <label for="maneuver-damage-attribute">{{localize 'SFVTT.Maneuver.Damage'}}</label>
+        <select id="maneuver-damage-attribute" name="system.damage.attribute">
+            {{#each options.damageAttributes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <select id="maneuver-damage-bonus" name="system.damage.bonus">
+            <option value="" {{#if options.damageNoBonusSelected}}selected{{/if}}>{{localize 'SFVTT.Maneuver.None'}}</option>
+            <optgroup label="{{localize 'sf.techniques.techniques'}}">
+                {{#each options.damageTechniques}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </optgroup>
+            <optgroup label="{{localize 'sf.backgrounds'}}">
+                {{#each options.damageBackgrounds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </optgroup>
+        </select>
+        <input id="maneuver-damage-fixed" type="number" name="system.damage.fixed" value="{{system.damage.fixed}}" title="{{localize 'SFVTT.Maneuver.Fixed'}}" aria-label="{{localize 'SFVTT.Maneuver.Fixed'}}">
+
+        <label for="maneuver-move-base">{{localize 'SFVTT.Maneuver.Move.Label'}}</label>
+        <select id="maneuver-move-base" class="wide" name="system.move.base">
+            {{#each options.moveBases}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <input id="maneuver-move-fixed" type="number" name="system.move.fixed" value="{{system.move.fixed}}" title="{{localize 'SFVTT.Maneuver.Fixed'}}" aria-label="{{localize 'SFVTT.Maneuver.Fixed'}}">
+    </div>
+
+    <div class="maneuver-modifiers">
+        {{#each options.modifiers}}
+            <label class="maneuver-modifier"><input type="checkbox" name="system.modifiers.{{key}}" {{#if checked}}checked{{/if}}> {{label}}</label>
+        {{/each}}
+    </div>
+
+    <div class="maneuver-costs">
+        <label for="maneuver-cost-chi">{{localize 'SFVTT.Maneuver.Cost'}} {{localize 'SFVTT.Maneuver.Chi'}}</label>
+        <select id="maneuver-cost-chi" name="system.cost.chi" data-dtype="Number">
+            {{#each options.chiCosts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <label for="maneuver-cost-willpower">{{localize 'SFVTT.Maneuver.Cost'}} {{localize 'SFVTT.Maneuver.Willpower'}}</label>
+        <select id="maneuver-cost-willpower" name="system.cost.willpower" data-dtype="Number">
+            {{#each options.willpowerCosts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+    </div>
+
+    <label for="maneuver-description">{{localize 'SFVTT.Maneuver.Description'}}</label>
+    <textarea id="maneuver-description" name="system.description">{{system.description}}</textarea>
+    <label for="maneuver-rules">{{localize 'SFVTT.Maneuver.System'}}</label>
+    <textarea id="maneuver-rules" name="system.rules">{{system.rules}}</textarea>
+</div>

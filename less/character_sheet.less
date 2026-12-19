@@ -434,6 +434,128 @@
     }
 }
 
+.sf_vtt.sheet.characterSheet {
+    .sheet-maneuver[draggable="true"] {
+        cursor: grab;
+    }
+
+    .sheet-maneuver.drop-before {
+        box-shadow: 0 -2px 0 var(--sf-color);
+    }
+
+    .sheet-maneuver.drop-after {
+        box-shadow: 0 2px 0 var(--sf-color);
+    }
+
+    .sheet-maneuvers-heading {
+        position: relative;
+    }
+
+    .sheet-maneuvers-tools {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        transform: translateY(-50%);
+        display: flex;
+        min-height: 48px;
+    }
+
+    .sheet-maneuver-tool {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        margin: auto 0;
+    }
+
+    .sheet-maneuvers {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sheet-maneuver {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 30px;
+    }
+
+    .sheet-maneuver-name {
+        flex: 1;
+        min-width: 0;
+        color: #000;
+    }
+
+    .sheet-maneuver-values {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .sheet-maneuver-tags {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .sheet-maneuver-delete {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        min-height: 0;
+        padding: 0;
+    }
+}
+
+.sf-maneuver-tooltip {
+    max-width: 420px;
+    text-align: left;
+
+    p {
+        margin: 0 0 0.4em 0;
+    }
+}
+
+.sf_vtt.sheet.item.maneuverSheet {
+    .maneuver-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .maneuver-values {
+        display: grid;
+        grid-template-columns: 5em 1fr 1fr 4.5em;
+        gap: 4px;
+        align-items: center;
+
+        .wide {
+            grid-column: span 2;
+        }
+    }
+
+    .maneuver-modifiers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px 12px;
+    }
+
+    .maneuver-modifier {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .maneuver-costs {
+        display: grid;
+        grid-template-columns: auto 4.5em auto 4.5em;
+        gap: 4px 8px;
+        align-items: center;
+    }
+
+    textarea {
+        min-height: 160px;
+        resize: vertical;
+    }
+}
+
 .sf_vtt.sheet.item.backgroundSheet {
     .background-item {
         display: flex;
@@ -443,5 +565,16 @@
 
     textarea {
         min-height: 48px;
+    }
+}
+
+/* Read-only sheets (observers): Foundry draws a border around disabled fields. */
+.sf_vtt.sheet {
+    input:disabled:not([type="checkbox"]),
+    select:disabled,
+    textarea:disabled {
+        border-color: transparent;
+        outline: none;
+        box-shadow: none;
     }
 }

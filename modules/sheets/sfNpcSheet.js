@@ -1,6 +1,7 @@
 import { captureViewState, restoreViewState } from "./viewState.js";
 import { backgroundActions } from "./backgroundActions.js";
 import { BACKGROUND_TYPE, backgroundRows } from "../objects/backgrounds.js";
+import { bindManeuverDrag, dropManeuver, maneuverActions, maneuversOf } from "./maneuverSupport.js";
 
 const api = foundry.applications.api;
 const sheets = foundry.applications.sheets;
@@ -12,7 +13,8 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
         tag: "form",
         classes: [ "sf_vtt", "sheet", "actor", "characterSheet"],
         actions: {
-            ...backgroundActions
+            ...backgroundActions,
+            ...maneuverActions
         },
         form: {
             submitOnChange: true,
@@ -60,11 +62,19 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
             effects: baseData.document.effects,
             items: baseData.document.items,
             backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
+            maneuverItems: maneuversOf(baseData.document),
             config: CONFIG.SFVTT
         }
 
         this.sheetContext = context;
         return context;
+    }
+
+    /** @Override */
+    async _onDropItem(event, item) {
+        // Maneuvers have their own order; everything else is Foundry's
+        if (await dropManeuver(this, event, item)) return;
+        return super._onDropItem(event, item);
     }
 
     /** @Override */
@@ -77,6 +87,7 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
     async _onRender(context, options) {
         // Foundry binds drag and drop here (and locks fields of read-only sheets)
         await super._onRender(context, options);
+        bindManeuverDrag(this);
 
         const tabs = new foundry.applications.ux.Tabs({
             navSelector: ".tabs", contentSelector: ".content", initial: "tab1"

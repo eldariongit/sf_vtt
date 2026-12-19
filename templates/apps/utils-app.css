@@ -9,6 +9,48 @@ a.dice-roller-button {
   box-shadow: 0 0 5px #000;
 }
 
+/* Game date above the tools button */
+#dice-tools-button .launcher-date {
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 3px 0;
+  border-radius: 3px;
+  background: rgba(50, 50, 50, 0.9);
+  text-align: center;
+  color: #fff;
+  color-scheme: dark;
+}
+
+#dice-tools-button .launcher-button {
+  width: 100%;
+  height: 40px;
+}
+
+#dice-tools-button .launcher-character {
+  width: 100%;
+  height: 32px;
+  margin-top: 4px;
+  padding: 2px 4px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+}
+
+#dice-tools-button .launcher-character img {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  object-fit: cover;
+}
+
+#dice-tools-button .launcher-character span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 #token-hover-preview {
   position: absolute;
   pointer-events: none;

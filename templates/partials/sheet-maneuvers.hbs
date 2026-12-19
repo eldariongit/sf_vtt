@@ -1,0 +1,17 @@
+<div class="sheet-character-singleHeading sheet-maneuvers-heading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Maneuver.Heading'}}</div>
+    <div class="sheet-maneuvers-tools">
+        <button type="button" class="sheet-maneuver-tool" data-action="addManeuver" title="{{localize 'SFVTT.Maneuver.Add'}}" aria-label="{{localize 'SFVTT.Maneuver.Add'}}">+</button>
+    </div>
+</div>
+
+<div class="sheet-maneuvers">
+    {{#each maneuverItems as |maneuver|}}
+        <div class="sheet-maneuver black-color dataGroup" data-item-id="{{maneuver.id}}" draggable="{{#if @root.editable}}true{{else}}false{{/if}}" {{#if maneuver.tooltip}}data-tooltip="{{maneuver.tooltip}}" data-tooltip-class="sf-maneuver-tooltip"{{/if}}>
+            <a class="sheet-maneuver-name" data-action="openManeuver" data-item-id="{{maneuver.id}}">{{maneuver.name}}</a>
+            <span class="sheet-maneuver-values">{{maneuver.speed}} / {{maneuver.damage}} / {{maneuver.move}}</span>
+            <span class="sheet-maneuver-tags">{{maneuver.tags}}</span>
+            <button type="button" class="sheet-maneuver-delete icon fa-solid fa-trash" data-action="deleteManeuver" data-item-id="{{maneuver.id}}" aria-label="{{localize 'SFVTT.Maneuver.Delete'}}"></button>
+        </div>
+    {{/each}}
+</div>

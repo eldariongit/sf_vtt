@@ -124,7 +124,7 @@ test("form field names under system.* exist in template.json", () => {
         const type = f.startsWith("templates/sheets/npc/") ? "NPC" : "Fighter";
         if (!f.startsWith("templates/sheets/") && !f.startsWith("templates/partials/")) continue;
         const isItem = f.startsWith("templates/sheets/item/");
-        const paths = schemaPaths(isItem ? schema.Item.background : schema.Actor[type]);
+        const paths = schemaPaths(isItem ? schema.Item[f.split("/").pop().replace(".hbs", "")] : schema.Actor[type]);
         const src = stripHtmlComments(stripHbsComments(read(f)));
         for (const [, name] of src.matchAll(/<(?:input|select|textarea)[^>]*\sname="(system\.[^"]+)"/g)) {
             const re = toRegex(name);

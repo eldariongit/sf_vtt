@@ -1,0 +1,15 @@
+<div class="combo-item">
+    {{#each slots}}
+        <div class="combo-slot">
+            <label for="combo-{{key}}">{{label}}</label>
+            <select id="combo-{{key}}" name="system.{{key}}">
+                {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+            </select>
+        </div>
+    {{/each}}
+
+    <label class="combo-dizzy"><input type="checkbox" name="system.dizzy" {{#if system.dizzy}}checked{{/if}}> {{localize 'SFVTT.Combo.Dizzy'}}</label>
+
+    {{#if tooShort}}<p class="combo-hint">{{localize 'SFVTT.Combo.TooShort'}}</p>{{/if}}
+    {{#if noActor}}<p class="combo-hint">{{localize 'SFVTT.Combo.NoActor'}}</p>{{/if}}
+</div>

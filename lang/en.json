@@ -7,6 +7,20 @@
   "SFVTT.SheetClassBackground": "Background",
   "TYPES.Item.background": "Background",
   "TYPES.Item.maneuver": "Maneuver",
+  "TYPES.Item.combo": "Combo",
+  "SFVTT.SheetClassCombo": "Combo",
+  "SFVTT.Maneuver.Modifier.noCombo": "Cannot be added to a combo",
+  "SFVTT.Combo.Heading": "Combos",
+  "SFVTT.Combo.Add": "Add combo",
+  "SFVTT.Combo.New": "New combo",
+  "SFVTT.Combo.Delete": "Delete combo",
+  "SFVTT.Combo.First": "First maneuver",
+  "SFVTT.Combo.Second": "Second maneuver",
+  "SFVTT.Combo.Third": "Third maneuver",
+  "SFVTT.Combo.Dizzy": "Dizzy",
+  "SFVTT.Combo.DizzyTag": "dizzy",
+  "SFVTT.Combo.TooShort": "A combo needs at least two maneuvers.",
+  "SFVTT.Combo.NoActor": "Open the combo from a character to choose maneuvers.",
   "SFVTT.SheetClassManeuver": "Maneuver",
   "SFVTT.Maneuver.Heading": "Maneuvers (new)",
   "SFVTT.Maneuver.Add": "Add maneuver",
@@ -214,7 +228,7 @@
       "showSkillExperience": "Show ability experience",
       "restoreTab": "Remember the last open tab"
     },
-    "combos": "Combos",
+    "combos": "Combos (old)",
     "techniquesAbilities": "Techniques & Abilities"
   }
 }

@@ -1,0 +1,15 @@
+<div class="sheet-character-singleHeading sheet-maneuvers-heading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Combo.Heading'}}</div>
+    <div class="sheet-maneuvers-tools">
+        <button type="button" class="sheet-maneuver-tool" data-action="addCombo" title="{{localize 'SFVTT.Combo.Add'}}" aria-label="{{localize 'SFVTT.Combo.Add'}}">+</button>
+    </div>
+</div>
+
+<div class="sheet-combos">
+    {{#each comboItems as |combo|}}
+        <div class="sheet-combo black-color dataGroup" data-item-id="{{combo.id}}" draggable="{{#if @root.editable}}true{{else}}false{{/if}}">
+            <a class="sheet-combo-name" data-action="openCombo" data-item-id="{{combo.id}}">{{combo.text}}</a>
+            <button type="button" class="sheet-combo-delete icon fa-solid fa-trash" data-action="deleteCombo" data-item-id="{{combo.id}}" aria-label="{{localize 'SFVTT.Combo.Delete'}}"></button>
+        </div>
+    {{/each}}
+</div>

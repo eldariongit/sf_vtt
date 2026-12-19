@@ -578,3 +578,59 @@
         box-shadow: none;
     }
 }
+
+.sf_vtt.sheet.characterSheet .sheet-combos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sf_vtt.sheet.characterSheet .sheet-combo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 5px;
+  background-color: #fff;
+}
+.sf_vtt.sheet.characterSheet .sheet-combo-name {
+  flex: 1;
+}
+.sf_vtt.sheet.characterSheet .sheet-combo-delete {
+  flex: 0 0 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+}
+.sf_vtt.sheet.item.comboSheet .combo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sf_vtt.sheet.item.comboSheet .combo-slot {
+  display: grid;
+  grid-template-columns: 10em 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.sf_vtt.sheet.item.comboSheet .combo-dizzy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sf_vtt.sheet.item.comboSheet .combo-hint {
+  margin: 0;
+  font-style: italic;
+}
+
+.sf_vtt.sheet.characterSheet {
+    .sheet-combo[draggable="true"] {
+        cursor: grab;
+    }
+
+    .sheet-combo.drop-before {
+        box-shadow: 0 -2px 0 var(--sf-color);
+    }
+
+    .sheet-combo.drop-after {
+        box-shadow: 0 2px 0 var(--sf-color);
+    }
+}

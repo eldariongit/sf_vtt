@@ -1,10 +1,16 @@
 {
   "Item": {
-    "types": [ "background", "maneuver" ],
+    "types": [ "background", "maneuver", "combo" ],
     "background": {
       "level": 1,
       "info": "",
       "descriptions": { "level1": "", "level2": "", "level3": "", "level4": "", "level5": "" }
+    },
+    "combo": {
+      "first": "",
+      "second": "",
+      "third": "",
+      "dizzy": false
     },
     "maneuver": {
       "speed": { "attribute": "", "fixed": 0 },
@@ -19,7 +25,8 @@
         "abortable": false,
         "sustainedHold": false,
         "extraDamageRolls": false,
-        "moveAfterAttack": false
+        "moveAfterAttack": false,
+        "noCombo": false
       },
       "cost": { "chi": 0, "willpower": 0 },
       "description": "",

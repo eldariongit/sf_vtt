@@ -1,6 +1,7 @@
 // Maneuvers are items of type "maneuver". Pure helpers, no Foundry globals.
 
 import { BACKGROUND_TYPE } from "./backgrounds.js";
+import { orderItems } from "./itemOrder.js";
 
 export const MANEUVER_TYPE = "maneuver";
 
@@ -17,7 +18,7 @@ export const MOVE_BASES = { athletics: null, none: 0, one: 1, two: 2 };
 // In the order of the rules; also the order on the character sheet
 export const MODIFIERS = [
     "aerial", "crouching", "knockdown", "aerialKnockdown", "knockback",
-    "abortable", "sustainedHold", "extraDamageRolls", "moveAfterAttack"
+    "abortable", "sustainedHold", "extraDamageRolls", "moveAfterAttack", "noCombo"
 ];
 export const COSTS = [0, 1, 2];
 
@@ -69,46 +70,12 @@ export function maneuverTooltip(system, systemLabel) {
     ].filter(Boolean).join("");
 }
 
-const SORT_STEP = 10;
-
-/** The maneuver items in the order of the sheet: by their sort value, equal values by name. */
-export function orderManeuvers(items) {
-    return [...items]
-        .filter(item => item.type === MANEUVER_TYPE)
-        .sort((a, b) => num(a.sort) - num(b.sort) || a.name.localeCompare(b.name));
-}
-
-/** Sort value that puts a new maneuver behind all existing ones. */
-export function nextManeuverSort(items) {
-    return Math.max(0, ...orderManeuvers(items).map(item => num(item.sort))) + SORT_STEP;
-}
-
-/**
- * Moves one maneuver next to another one. Returns the updates ({ _id, sort }) that number the list
- * in the new order; empty if nothing changes.
- */
-export function moveManeuver(items, id, targetId, before) {
-    const ordered = orderManeuvers(items);
-    const moved = ordered.find(item => item.id === id);
-    if (!moved || id === targetId || !ordered.some(item => item.id === targetId)) return [];
-
-    const rest = ordered.filter(item => item !== moved);
-    const at = rest.findIndex(item => item.id === targetId) + (before ? 0 : 1);
-    const result = [...rest.slice(0, at), moved, ...rest.slice(at)];
-    if (result.every((item, index) => item === ordered[index])) return [];
-
-    return result
-        .map((item, index) => ({ item, sort: (index + 1) * SORT_STEP }))
-        .filter(({ item, sort }) => num(item.sort) !== sort)
-        .map(({ item, sort }) => ({ _id: item.id, sort }));
-}
-
 /** Template context for the maneuver list of the actor sheets. items are all items of the actor. */
 export function maneuverRows(items, actor, modifierLabel, systemLabel) {
     const backgroundLevels = new Map(items
         .filter(item => item.type === BACKGROUND_TYPE)
         .map(item => [item.name, num(item.system.level)]));
-    return orderManeuvers(items)
+    return orderItems(items, MANEUVER_TYPE)
         .map(item => {
             const { speed, damage, move } = maneuverStats(item.system, actor, backgroundLevels);
             return {

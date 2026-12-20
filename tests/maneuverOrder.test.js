@@ -1,12 +1,18 @@
 // Order of the maneuver items on the sheets: free by drag and drop, new ones at the end.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { maneuverRows, orderManeuvers, nextManeuverSort, moveManeuver } from "../modules/objects/maneuvers.js";
-import { dropManeuver } from "../modules/sheets/maneuverSupport.js";
+import { maneuverRows } from "../modules/objects/maneuvers.js";
+import { comboRows } from "../modules/objects/combos.js";
+import { orderItems, nextSort, moveItem } from "../modules/objects/itemOrder.js";
+import { dropSortedItem } from "../modules/sheets/itemSorting.js";
 import { read } from "./helpers.js";
 
 const item = (id, name, sort = 0, type = "maneuver") => ({ id, name, sort, type, system: {} });
 const ids = items => items.map(i => i.id);
+const orderManeuvers = items => orderItems(items, "maneuver");
+const nextManeuverSort = items => nextSort(items, "maneuver");
+const moveManeuver = (items, ...args) => moveItem(items, "maneuver", ...args);
+const dropManeuver = dropSortedItem;
 
 test("maneuvers are listed by their sort value, equal values fall back to the name", () => {
     const items = [item("c", "Zed", 20), item("a", "Beta"), item("b", "Alpha"), item("d", "Mid", 10), item("w", "Sword", 0, "weapon")];
@@ -99,13 +105,46 @@ test("other item types, and sheets that cannot be edited, are left to Foundry", 
 
 test("both actor sheets hand drops and dragging to the maneuver support", () => {
     for (const file of ["modules/sheets/sfCharacterSheet.js", "modules/sheets/sfNpcSheet.js"]) {
-        assert.match(read(file), /_onDropItem\(event, item\)[\s\S]*dropManeuver\(this, event, item\)[\s\S]*super\._onDropItem/, file);
-        assert.match(read(file), /bindManeuverDrag\(this\)/, file);
+        assert.match(read(file), /_onDropItem\(event, item\)[\s\S]*dropSortedItem\(this, event, item\)[\s\S]*super\._onDropItem/, file);
+        assert.match(read(file), /bindItemDrag\(this\)/, file);
     }
 });
 
 test("rows can be grabbed only on editable sheets, and they know their item", () => {
     const row = read("templates/partials/sheet-maneuvers.hbs").match(/<div class="sheet-maneuver [^>]*>/)[0];
     assert.match(row, /data-item-id="\{\{maneuver\.id\}\}"/);
+    assert.match(row, /draggable="\{\{#if @root\.editable\}\}true\{\{else\}\}false\{\{\/if\}\}"/);
+});
+
+const combo = (id, sort = 0) => ({ ...item(id, id, sort, "combo"), system: {} });
+
+test("combos move among combos only", async () => {
+    const items = [combo("x", 10), combo("y", 20), item("m", "M", 5)];
+    const { sheet, calls, actor } = sheetWith(items);
+    assert.equal(await dropSortedItem(sheet, dropOn("x", 101), { ...items[1], parent: actor }), true);
+    assert.deepEqual(calls.updated, [{ _id: "y", sort: 10 }, { _id: "x", sort: 20 }]);
+    assert.deepEqual(comboRows([combo("b", 20), combo("a", 30)], "dizzy").map(r => r.id), ["b", "a"]);
+});
+
+test("a combo from a compendium or another actor is added at the last position", async () => {
+    const { sheet, calls } = sheetWith([combo("x", 70), item("m", "M", 900)]);
+    const foreign = { ...combo("f"), parent: null, toObject: () => ({ _id: "f", type: "combo", sort: 0 }) };
+    assert.equal(await dropSortedItem(sheet, dropOn(null, 0), foreign), true);
+    assert.deepEqual(calls.created, [{ type: "combo", sort: 80 }]);
+});
+
+test("each list only takes drops on its own rows", async () => {
+    const items = [combo("x", 10), combo("y", 20)];
+    const { sheet, actor } = sheetWith(items);
+    const selectors = [];
+    const event = { clientY: 0, target: { closest: selector => { selectors.push(selector); return null; } } };
+    await dropSortedItem(sheet, event, { ...items[0], parent: actor });
+    await dropSortedItem(sheet, event, { ...item("m", "M"), parent: actor });
+    assert.deepEqual(selectors, [".sheet-combo[data-item-id]", ".sheet-maneuver[data-item-id]"]);
+});
+
+test("combo rows can be grabbed like maneuver rows", () => {
+    const row = read("templates/partials/sheet-combos.hbs").match(/<div class="sheet-combo [^>]*>/)[0];
+    assert.match(row, /data-item-id="\{\{combo\.id\}\}"/);
     assert.match(row, /draggable="\{\{#if @root\.editable\}\}true\{\{else\}\}false\{\{\/if\}\}"/);
 });

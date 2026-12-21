@@ -55,6 +55,8 @@
   "SFVTT.Background.Delete": "Delete background",
   "SFVTT.Background.Level": "Level",
   "SFVTT.Background.Info": "Information",
+  "SFVTT.Background.ToggleLock": "Lock or unlock backgrounds",
+  "SFVTT.Background.Locked": "The backgrounds are locked. Click the lock button first.",
   "SFVTT.Background.Library": "SF Backgrounds",
   "SFVTT.Background.Unnamed": "Unnamed",
   "SFVTT.Tools": "Tools",

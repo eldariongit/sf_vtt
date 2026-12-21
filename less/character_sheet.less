@@ -634,3 +634,9 @@
         box-shadow: 0 2px 0 var(--sf-color);
     }
 }
+
+/* Locked background list: the dots are only a display */
+.sf_vtt.sheet.characterSheet span.sheet-background-name ~ .sheet-background-dot {
+  cursor: default;
+  pointer-events: none;
+}

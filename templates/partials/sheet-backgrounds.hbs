@@ -2,18 +2,29 @@
     <div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.backgrounds'}}</div>
     <div class="sheet-backgrounds-tools">
         <button type="button" class="sheet-background-tool icon fa-solid fa-book" data-action="openBackgroundLibrary" title="{{localize 'SFVTT.Background.OpenLibrary'}}" aria-label="{{localize 'SFVTT.Background.OpenLibrary'}}"></button>
-        <button type="button" class="sheet-background-tool" data-action="addBackground" title="{{localize 'SFVTT.Background.Add'}}" aria-label="{{localize 'SFVTT.Background.Add'}}">+</button>
+        {{#if backgroundsUnlocked}}
+            <button type="button" class="sheet-background-tool" data-action="addBackground" title="{{localize 'SFVTT.Background.Add'}}" aria-label="{{localize 'SFVTT.Background.Add'}}">+</button>
+        {{/if}}
+        {{#if editable}}
+            <button type="button" class="sheet-background-tool icon fa-solid {{#if backgroundsUnlocked}}fa-lock{{else}}fa-lock-open{{/if}}" data-action="toggleBackgroundLock" title="{{localize 'SFVTT.Background.ToggleLock'}}" aria-label="{{localize 'SFVTT.Background.ToggleLock'}}"></button>
+        {{/if}}
     </div>
 </div>
 
 <div class="sheet-backgrounds">
     {{#each backgrounds as |background|}}
         <div class="sheet-background black-color dataGroup" {{#if background.tooltip}}data-tooltip="{{background.tooltip}}"{{/if}}>
-            <a class="sheet-background-name" data-action="openBackground" data-item-id="{{background.id}}">{{background.label}}</a>
+            {{#if @root.backgroundsUnlocked}}
+                <a class="sheet-background-name" data-action="openBackground" data-item-id="{{background.id}}">{{background.label}}</a>
+            {{else}}
+                <span class="sheet-background-name">{{background.label}}</span>
+            {{/if}}
             {{#each background.dots as |dot|}}
-                <button type="button" class="sheet-background-dot {{#if dot.filled}}filled{{/if}}" data-action="setBackgroundLevel" data-item-id="{{background.id}}" data-level="{{dot.level}}" aria-label="{{dot.level}}"></button>
+                <button type="button" class="sheet-background-dot {{#if dot.filled}}filled{{/if}}" {{#if @root.backgroundsUnlocked}}data-action="setBackgroundLevel"{{else}}tabindex="-1"{{/if}} data-item-id="{{background.id}}" data-level="{{dot.level}}" aria-label="{{dot.level}}"></button>
             {{/each}}
-            <button type="button" class="sheet-background-delete icon fa-solid fa-trash" data-action="deleteBackground" data-item-id="{{background.id}}" aria-label="{{localize 'SFVTT.Background.Delete'}}"></button>
+            {{#if @root.backgroundsUnlocked}}
+                <button type="button" class="sheet-background-delete icon fa-solid fa-trash" data-action="deleteBackground" data-item-id="{{background.id}}" aria-label="{{localize 'SFVTT.Background.Delete'}}"></button>
+            {{/if}}
         </div>
     {{/each}}
 </div>

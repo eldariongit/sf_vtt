@@ -1,7 +1,7 @@
 import { captureViewState, restoreViewState } from "./viewState.js";
 import { comboActions, combosOf } from "./comboSupport.js";
 import { bindItemDrag, dropSortedItem } from "./itemSorting.js";
-import { backgroundActions } from "./backgroundActions.js";
+import { backgroundActions, refuseBackgroundDrop } from "./backgroundActions.js";
 import { BACKGROUND_TYPE, backgroundRows } from "../objects/backgrounds.js";
 import { maneuverActions, maneuversOf } from "./maneuverSupport.js";
 
@@ -74,6 +74,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
             backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
             maneuverItems: maneuversOf(baseData.document),
             comboItems: combosOf(baseData.document),
+            backgroundsUnlocked: baseData.editable && !!this._backgroundsUnlocked,
             config: CONFIG.SFVTT
         }
 
@@ -84,6 +85,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
     /** @Override */
     async _onDropItem(event, item) {
         // Maneuvers and combos have their own order; everything else is Foundry's
+        if (refuseBackgroundDrop(this, item)) return;
         if (await dropSortedItem(this, event, item)) return;
         return super._onDropItem(event, item);
     }
@@ -137,6 +139,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
     /** @Override */
     _onClose(options) {
         super._onClose(options);
+        this._backgroundsUnlocked = false;
         // Foundry reuses the sheet instance, so it has to forget the tab itself
         if (!this._remembersTab) this._activeTab = undefined;
     }

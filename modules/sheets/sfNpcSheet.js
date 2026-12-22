@@ -1,7 +1,7 @@
 import { captureViewState, restoreViewState } from "./viewState.js";
 import { comboActions, combosOf } from "./comboSupport.js";
 import { bindItemDrag, dropSortedItem } from "./itemSorting.js";
-import { backgroundActions } from "./backgroundActions.js";
+import { backgroundActions, refuseBackgroundDrop } from "./backgroundActions.js";
 import { BACKGROUND_TYPE, backgroundRows } from "../objects/backgrounds.js";
 import { maneuverActions, maneuversOf } from "./maneuverSupport.js";
 
@@ -67,6 +67,7 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
             backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
             maneuverItems: maneuversOf(baseData.document),
             comboItems: combosOf(baseData.document),
+            backgroundsUnlocked: baseData.editable && !!this._backgroundsUnlocked,
             config: CONFIG.SFVTT
         }
 
@@ -77,6 +78,7 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
     /** @Override */
     async _onDropItem(event, item) {
         // Maneuvers and combos have their own order; everything else is Foundry's
+        if (refuseBackgroundDrop(this, item)) return;
         if (await dropSortedItem(this, event, item)) return;
         return super._onDropItem(event, item);
     }
@@ -116,6 +118,13 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
         // Restore active tab after rendering
         this._restoreActiveTab();
         restoreViewState(this.element, this._viewState);
+    }
+
+    /** @Override */
+    _onClose(options) {
+        super._onClose(options);
+        // Foundry reuses the sheet instance
+        this._backgroundsUnlocked = false;
     }
 
     _restoreActiveTab() {

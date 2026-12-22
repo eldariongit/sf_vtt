@@ -67,6 +67,7 @@ export default class sfNpcSheet extends api.HandlebarsApplicationMixin(sheets.Ac
             backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
             maneuverItems: maneuversOf(baseData.document),
             comboItems: combosOf(baseData.document),
+            backgroundDots: true,
             backgroundsUnlocked: baseData.editable && !!this._backgroundsUnlocked,
             config: CONFIG.SFVTT
         }

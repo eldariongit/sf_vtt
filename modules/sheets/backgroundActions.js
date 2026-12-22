@@ -1,6 +1,6 @@
 // Click actions of the background list, shared by both actor sheets. `this` is the sheet.
 
-import { BACKGROUND_TYPE } from "../objects/backgrounds.js";
+import { BACKGROUND_TYPE, MAX_LEVEL } from "../objects/backgrounds.js";
 import { LIBRARY_ID } from "../objects/backgroundLibrary.js";
 
 const itemOf = (sheet, target) => sheet.actor.items.get(target.dataset.itemId);
@@ -13,6 +13,17 @@ export function refuseBackgroundDrop(sheet, item) {
     if (item.type !== BACKGROUND_TYPE || !sheet.isEditable || canChange(sheet)) return false;
     ui.notifications.warn(game.i18n.localize("SFVTT.Background.Locked"));
     return true;
+}
+
+/** The level fields of the sheet with digits. They are no form fields, the level lives on the item. */
+export function bindBackgroundLevels(sheet) {
+    for (const input of sheet.element.querySelectorAll("input.sheet-background-level")) {
+        input.addEventListener("change", event => {
+            event.stopPropagation(); // not a change of the actor form
+            const level = Math.min(MAX_LEVEL, Math.max(1, Math.trunc(Number(input.value)) || 1));
+            backgroundActions.setBackgroundLevel.call(sheet, event, { dataset: { itemId: input.dataset.itemId, level } });
+        });
+    }
 }
 
 export const backgroundActions = {

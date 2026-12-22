@@ -1,0 +1,12 @@
+<div class="sf-row">
+    <b class="sf-row-label">{{localize label}}</b>
+    <span class="sf-circles">
+        {{#each dots}}
+            {{#if ../unlocked}}
+                <button type="button" class="sf-circle {{#if filled}}filled{{/if}}" data-action="setCircle" data-block="{{../block}}" data-path="{{../path}}" data-level="{{level}}" aria-label="{{level}}"></button>
+            {{else}}
+                <span class="sf-circle {{#if filled}}filled{{/if}}"></span>
+            {{/if}}
+        {{/each}}
+    </span>
+</div>

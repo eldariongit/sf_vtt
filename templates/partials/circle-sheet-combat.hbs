@@ -1,0 +1,48 @@
+<div class="sheet-character-singleHeading sf-block-heading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.techniques.techniques'}}</div>
+    {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.techniques }}
+</div>
+<div class="sheet-character-abilities">
+    {{#each techniqueColumns.basic}}
+        <div class="sheet-character-abilitiesColumn">
+            {{#each rows}}
+                {{> "systems/sf_vtt/templates/partials/sheet-circle-row.hbs" }}
+            {{/each}}
+        </div>
+    {{/each}}
+</div>
+
+{{#if (eq system.settings.showWeaponTechniques.value true) }}
+    <div class="sheet-character-singleHeading">
+        <div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.techniques.weaponTechniques'}}</div>
+    </div>
+    <div class="sheet-character-abilities">
+    {{#each techniqueColumns.weapons}}
+        <div class="sheet-character-abilitiesColumn">
+            {{#each rows}}
+                {{> "systems/sf_vtt/templates/partials/sheet-circle-row.hbs" }}
+            {{/each}}
+        </div>
+    {{/each}}
+</div>
+{{/if}}
+
+<div class="sheet-separator"></div>
+
+<div class="sheet-character-singleHeading sf-block-heading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Circles.Resources'}}</div>
+    {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.resources }}
+</div>
+{{#each resourceTracks}}
+    {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
+{{/each}}
+
+<div class="sheet-separator"></div>
+
+<div class="sheet-character-singleHeading sf-block-heading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Circles.Renown'}}</div>
+    {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.renown }}
+</div>
+{{#each renownTracks}}
+    {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
+{{/each}}

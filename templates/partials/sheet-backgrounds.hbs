@@ -19,9 +19,15 @@
             {{else}}
                 <span class="sheet-background-name">{{background.label}}</span>
             {{/if}}
+            {{#if @root.backgroundDots}}
             {{#each background.dots as |dot|}}
                 <button type="button" class="sheet-background-dot {{#if dot.filled}}filled{{/if}}" {{#if @root.backgroundsUnlocked}}data-action="setBackgroundLevel"{{else}}tabindex="-1"{{/if}} data-item-id="{{background.id}}" data-level="{{dot.level}}" aria-label="{{dot.level}}"></button>
             {{/each}}
+            {{else if @root.backgroundsUnlocked}}
+                <input type="number" id="background-level-{{background.id}}" class="sheet-background-level" min="1" max="5" value="{{background.level}}" data-item-id="{{background.id}}" aria-label="{{localize 'SFVTT.Background.Level'}}">
+            {{else}}
+                <span class="sheet-background-level">{{background.level}}</span>
+            {{/if}}
             {{#if @root.backgroundsUnlocked}}
                 <button type="button" class="sheet-background-delete icon fa-solid fa-trash" data-action="deleteBackground" data-item-id="{{background.id}}" aria-label="{{localize 'SFVTT.Background.Delete'}}"></button>
             {{/if}}

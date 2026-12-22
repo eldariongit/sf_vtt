@@ -1,0 +1,14 @@
+<div class="sheet-character-singleHeading">
+    <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Circles.Settings'}}</div>
+</div>
+{{#each circleSettings}}
+    <div class="sheet-character-ability">
+        <div class="sheet-cell white-background black-color dataGroup"><b>{{localize label}}</b></div>
+        <div class="sheet-cell white-background black-color dataGroup">
+            <select name="system.circles.{{key}}" data-dtype="Number">
+                <option value="5" {{#unless eight}}selected{{/unless}}>5</option>
+                <option value="8" {{#if eight}}selected{{/if}}>8</option>
+            </select>
+        </div>
+    </div>
+{{/each}}

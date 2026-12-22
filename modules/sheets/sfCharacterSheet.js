@@ -1,7 +1,7 @@
 import { captureViewState, restoreViewState } from "./viewState.js";
 import { comboActions, combosOf } from "./comboSupport.js";
 import { bindItemDrag, dropSortedItem } from "./itemSorting.js";
-import { backgroundActions, refuseBackgroundDrop } from "./backgroundActions.js";
+import { backgroundActions, bindBackgroundLevels, refuseBackgroundDrop } from "./backgroundActions.js";
 import { BACKGROUND_TYPE, backgroundRows } from "../objects/backgrounds.js";
 import { maneuverActions, maneuversOf } from "./maneuverSupport.js";
 
@@ -74,6 +74,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
             backgrounds: backgroundRows(baseData.document.items.filter(i => i.type === BACKGROUND_TYPE)),
             maneuverItems: maneuversOf(baseData.document),
             comboItems: combosOf(baseData.document),
+            backgroundDots: false,
             backgroundsUnlocked: baseData.editable && !!this._backgroundsUnlocked,
             config: CONFIG.SFVTT
         }
@@ -101,6 +102,7 @@ export default class sfCharacterSheet extends api.HandlebarsApplicationMixin(she
         // Foundry binds drag and drop here (and locks fields of read-only sheets)
         await super._onRender(context, options);
         bindItemDrag(this);
+        bindBackgroundLevels(this);
 
         const tabs = new foundry.applications.ux.Tabs({
             navSelector: ".tabs", contentSelector: ".content", initial: "tab1"

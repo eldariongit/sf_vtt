@@ -1,4 +1,7 @@
 <div>
+{{#if circleView}}
+    {{> "systems/sf_vtt/templates/partials/circle-sheet-combat.hbs" }}
+{{else}}
     <div class="sheet-character-singleHeading">
 		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.techniques.techniques'}}</div>
 	</div>
@@ -195,6 +198,7 @@
         </div>
     </div>
 
+{{/if}}
     <div class="sheet-separator"></div>
 
     <div class="sheet-character-singleHeading">

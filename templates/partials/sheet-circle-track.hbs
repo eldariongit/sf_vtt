@@ -1,0 +1,17 @@
+<div class="sf-track">
+    {{> "systems/sf_vtt/templates/partials/sheet-circle-row.hbs" }}
+    <div class="sf-row">
+        <span class="sf-row-label"></span>
+        <span class="sf-circles">
+            {{#each boxes}}
+                {{#if off}}
+                    <span class="sf-box off"></span>
+                {{else if ../unlocked}}
+                    <button type="button" class="sf-box {{#if ticked}}ticked{{/if}}" data-action="setBox" data-block="{{../block}}" data-key="{{../key}}" data-level="{{level}}" aria-label="{{level}}"></button>
+                {{else}}
+                    <span class="sf-box {{#if ticked}}ticked{{/if}}"></span>
+                {{/if}}
+            {{/each}}
+        </span>
+    </div>
+</div>

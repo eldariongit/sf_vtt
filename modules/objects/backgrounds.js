@@ -46,6 +46,7 @@ export function backgroundRows(items) {
             return {
                 id: item.id,
                 name: item.name,
+                level,
                 label: info ? `${item.name} (${info})` : item.name,
                 tooltip: item.system.descriptions?.[`level${level}`] ?? "",
                 dots: Array.from({ length: MAX_LEVEL }, (_, i) => ({ level: i + 1, filled: i < level }))

@@ -574,3 +574,75 @@
   cursor: default;
   pointer-events: none;
 }
+
+.sf_vtt.sheet.characterSheet.circleSheet .sheet {
+  width: 790px;
+}
+.sf_vtt.sheet.characterSheet .sf-block-heading {
+  position: relative;
+}
+.sf_vtt.sheet.characterSheet .sf-lock {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+}
+.sf_vtt.sheet.characterSheet .sf-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 5px;
+  background-color: #fff;
+  color: #000;
+}
+.sf_vtt.sheet.characterSheet .sf-row-label {
+  flex: 0 0 105px;
+}
+.sf_vtt.sheet.characterSheet .sf-circles {
+  display: flex;
+  gap: 3px;
+}
+.sf_vtt.sheet.characterSheet .sf-circle,
+.sf_vtt.sheet.characterSheet .sf-box {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: #fff;
+}
+.sf_vtt.sheet.characterSheet .sf-box {
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 12px;
+  text-align: center;
+  color: #000;
+}
+.sf_vtt.sheet.characterSheet .sf-circle.filled {
+  background: #000;
+}
+.sf_vtt.sheet.characterSheet .sf-box.ticked::before {
+  content: "\2715";
+}
+.sf_vtt.sheet.characterSheet .sf-box.off {
+  border-color: #ccc;
+}
+.sf_vtt.sheet.characterSheet .sf-track {
+  padding-bottom: 6px;
+  background-color: #fff;
+}
+.sf_vtt.sheet.characterSheet .sheet-background-level {
+  flex: 0 0 40px;
+  width: 40px;
+  text-align: center;
+  color: #000;
+}

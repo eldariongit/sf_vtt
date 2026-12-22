@@ -205,6 +205,16 @@
 
       "notes": "",
 
+      "circles": {
+        "physical": 5,
+        "social": 5,
+        "mental": 5,
+        "talents": 5,
+        "skills": 5,
+        "knowledges": 5,
+        "techniques": 5,
+        "weaponTechniques": 5
+      },
       "settings": {
         "showExtendedSkills": { "value": true, "label": "sf.settings.showExtendedSkills" },
         "showLanguages": { "value": true, "label": "sf.settings.showLanguages" },

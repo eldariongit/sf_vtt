@@ -72,7 +72,7 @@ export function resourceTracks(system, unlocked) {
         const resource = system.resources[key];
         const used = usedPoints(resource);
         return {
-            key, label: `sf.resources.${key}`, block: "resources", unlocked: unlocked.has("resources"),
+            key, label: `sf.resources.${key}`, block: "resources", wide: key === "health", unlocked: unlocked.has("resources"),
             path: `system.resources.${key}.total`,
             dots: dots(num(resource.total), count),
             boxes: range(count).map(level => ({ level, ticked: level <= used, off: level > num(resource.total) }))

@@ -146,3 +146,12 @@ test("the circle sheet is a second, non-default Fighter sheet with digits kept o
     assert.match(read("modules/sheets/sfNpcSheet.js"), /backgroundDots: true/);
     for (const block of BLOCKS) assert.ok(read("templates/partials/circle-sheet-" + (block === "attributes" || block === "abilities" ? block : "combat") + ".hbs").includes(`locks.${block}`), block);
 });
+
+test("Chi and Willpower share a line, as do Glory (left) and Honor (right)", () => {
+    assert.deepEqual(resourceTracks(system(), new Set()).map(t => !!t.wide), [true, false, false]);
+    assert.deepEqual(renownTracks(system(), new Set()).map(t => t.key), ["glory", "honor"]);
+    const combat = read("templates/partials/circle-sheet-combat.hbs");
+    assert.equal(combat.match(/<div class="sf-track-grid">/g)?.length, 2);
+    assert.match(read("templates/partials/sheet-circle-track.hbs"), /sf-track \{\{#if wide\}\}wide\{\{\/if\}\}/);
+    assert.match(read("sf_vtt.css"), /\.sf-track\.wide\s*\{\s*grid-column: 1 \/ -1;/);
+});

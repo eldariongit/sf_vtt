@@ -33,9 +33,11 @@
     <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Circles.Resources'}}</div>
     {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.resources }}
 </div>
-{{#each resourceTracks}}
-    {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
-{{/each}}
+<div class="sf-track-grid">
+    {{#each resourceTracks}}
+        {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
+    {{/each}}
+</div>
 
 <div class="sheet-separator"></div>
 
@@ -43,6 +45,8 @@
     <div class="pullLeft headlineGroup centerText black-color">{{localize 'SFVTT.Circles.Renown'}}</div>
     {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.renown }}
 </div>
-{{#each renownTracks}}
-    {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
-{{/each}}
+<div class="sf-track-grid">
+    {{#each renownTracks}}
+        {{> "systems/sf_vtt/templates/partials/sheet-circle-track.hbs" }}
+    {{/each}}
+</div>

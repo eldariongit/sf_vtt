@@ -646,3 +646,11 @@
   text-align: center;
   color: #000;
 }
+.sf_vtt.sheet.characterSheet .sf-track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #fff;
+}
+.sf_vtt.sheet.characterSheet .sf-track.wide {
+  grid-column: 1 / -1;
+}

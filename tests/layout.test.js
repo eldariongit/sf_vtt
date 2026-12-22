@@ -54,3 +54,11 @@ test("read-only sheets show no border around their fields", () => {
         assert.match(rule[1], /outline:\s*none/, file);
     }
 });
+
+test('the background level input stays white while it is edited', () => {
+  for (const file of ['sf_vtt.css', 'less/character_sheet.less']) {
+    const rule = read(file).match(/\.sheet-background-level\s*\{[^}]*\}/);
+    assert.ok(rule, `${file}: rule missing`);
+    assert.match(rule[0], /background-color:\s*#fff;/, file);
+  }
+});

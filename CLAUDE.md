@@ -31,3 +31,6 @@ The order of the maneuver items is the item `sort` value (equal values by name),
 
 ## Combos
 Items of type `combo` (`modules/objects/combos.js`, sheet `sfComboSheet`) chain maneuvers **by name**. Basic maneuvers come from the technique values, jumping ones also need a maneuver item called "Jump"; items with the modifier `noCombo` are left out. The old `system.combos` fields stay on both actor sheets until the user says otherwise, no migration.
+
+## Two Fighter sheets
+`sfCharacterSheet` (digits, default) and `sfCircleSheet` (circles, inherits from it) share all templates; `circleView` in the context switches the five value blocks to the `circle-sheet-*` partials. Same actor data. Resources: circles show `total`, ticked boxes `total - current`. `system.circles.*` holds 5 or 8 per group. Each block has its own lock (`_unlockedBlocks`).

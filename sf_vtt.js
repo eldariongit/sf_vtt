@@ -5,6 +5,7 @@ import sfNpcSheet from "./modules/sheets/sfNpcSheet.js";
 import sfBackgroundSheet from "./modules/sheets/sfBackgroundSheet.js";
 import sfManeuverSheet from "./modules/sheets/sfManeuverSheet.js";
 import sfComboSheet from "./modules/sheets/sfComboSheet.js";
+import sfCircleSheet from "./modules/sheets/sfCircleSheet.js";
 import { setUpBackgrounds } from "./modules/objects/backgroundMigration.js";
 import { registerBackgroundSettings } from "./modules/objects/backgroundLibrary.js";
 import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
@@ -28,6 +29,9 @@ Hooks.once("init", async () => {
     DocumentSheetConfig.registerSheet(Actor, "sf_vtt", sfCharacterSheet, {
         types: ["Fighter"], makeDefault: true, label: "SFVTT.SheetClassCharacter"
     })
+    DocumentSheetConfig.registerSheet(Actor, "sf_vtt", sfCircleSheet, {
+        types: ["Fighter"], makeDefault: false, label: "SFVTT.SheetClassCircles"
+    });
     DocumentSheetConfig.registerSheet(Actor, "sf_vtt", sfNpcSheet, {
         types: ["NPC"], makeDefault: false, label: "SFVTT.SheetClassNpc"
     })
@@ -157,6 +161,13 @@ function preloadHandlebarsTemplates() {
         "systems/sf_vtt/templates/partials/sheet-backgrounds.hbs",
         "systems/sf_vtt/templates/partials/sheet-maneuvers.hbs",
         "systems/sf_vtt/templates/partials/sheet-combos.hbs",
+        "systems/sf_vtt/templates/partials/sheet-lock.hbs",
+        "systems/sf_vtt/templates/partials/sheet-circle-row.hbs",
+        "systems/sf_vtt/templates/partials/sheet-circle-track.hbs",
+        "systems/sf_vtt/templates/partials/circle-sheet-attributes.hbs",
+        "systems/sf_vtt/templates/partials/circle-sheet-abilities.hbs",
+        "systems/sf_vtt/templates/partials/circle-sheet-combat.hbs",
+        "systems/sf_vtt/templates/partials/circle-sheet-settings.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-combat.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-items.hbs",
         "systems/sf_vtt/templates/partials/character-sheet-settings.hbs",

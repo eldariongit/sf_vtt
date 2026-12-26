@@ -1,0 +1,17 @@
+<div class="sf-block-heading">
+    <div class="sheet-character-attributeHeadings">
+        {{#each abilityColumns}}
+            <div class="pullLeft headlineGroup centerText black-color">{{localize title}}</div>
+        {{/each}}
+    </div>
+    {{> "systems/sf_vtt/templates/partials/sheet-lock.hbs" locks.abilities }}
+</div>
+<div class="sheet-character-abilities">
+    {{#each abilityColumns}}
+        <div class="sheet-character-abilitiesColumn">
+            {{#each rows}}
+                {{> "systems/sf_vtt/templates/partials/sheet-circle-row.hbs" }}
+            {{/each}}
+        </div>
+    {{/each}}
+</div>

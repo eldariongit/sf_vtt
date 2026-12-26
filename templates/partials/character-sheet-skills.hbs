@@ -1,4 +1,7 @@
 <div>
+{{#if circleView}}
+    {{> "systems/sf_vtt/templates/partials/circle-sheet-abilities.hbs" }}
+{{else}}
 	<div class="sheet-character-attributeHeadings">
 		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.abilities.talents'}}</div>
 		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.abilities.skills'}}</div>
@@ -62,6 +65,7 @@
         </div>
     </div>
 
+{{/if}}
     {{#if (eq system.settings.showLanguages.value true) }}
         <div class="sheet-separator"></div>
 

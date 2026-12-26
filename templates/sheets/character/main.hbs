@@ -1,5 +1,8 @@
 <div class="sheet sheet-border-open white-background scroller">
     <div class="sheet-attribute-block">
+{{#if circleView}}
+    {{> "systems/sf_vtt/templates/partials/circle-sheet-attributes.hbs" }}
+{{else}}
 	<div class="sheet-character-attributeHeadings">
 		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.attributes.physical'}}</div>
 		<div class="pullLeft headlineGroup centerText black-color">{{localize 'sf.attributes.social'}}</div>
@@ -19,6 +22,7 @@
 		{{/each}}
     </div>
 
+{{/if}}
     <div class="sheet-separator"></div>
     </div>
 
@@ -46,6 +50,9 @@
         {{#if (not actor.limited)}}
             <div class="tab" data-tab="tab5" data-group="primary-tabs">
                 {{> "systems/sf_vtt/templates/partials/character-sheet-settings.hbs" }}
+                {{#if circleView}}
+                    {{> "systems/sf_vtt/templates/partials/circle-sheet-settings.hbs" }}
+                {{/if}}
             </div>
         {{/if}}
     </section>

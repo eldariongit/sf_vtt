@@ -1,0 +1,16 @@
+<div class="experience-table">
+    <div class="xp-row xp-heading">
+        <span>{{localize 'SFVTT.Experience.Stat'}}</span>
+        <span>{{localize 'SFVTT.Experience.Current'}}</span>
+        <span>{{localize 'SFVTT.Experience.Wanted'}}</span>
+        <span>{{localize 'SFVTT.Experience.Cost'}}</span>
+    </div>
+    {{#each stats}}
+        <div class="xp-row" data-stat="{{key}}">
+            <span>{{localize (concat 'SFVTT.Experience.Type.' key)}}</span>
+            <input type="text" inputmode="numeric" autocomplete="off" id="xp-current-{{key}}" class="xp-current" placeholder="{{min}}–{{currentMax}}" aria-label="{{localize 'SFVTT.Experience.Current'}}">
+            <input type="text" inputmode="numeric" autocomplete="off" id="xp-wanted-{{key}}" class="xp-wanted" placeholder="≤ {{max}}" aria-label="{{localize 'SFVTT.Experience.Wanted'}}">
+            <span class="xp-cost">–</span>
+        </div>
+    {{/each}}
+</div>

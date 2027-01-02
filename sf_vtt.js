@@ -6,6 +6,7 @@ import sfBackgroundSheet from "./modules/sheets/sfBackgroundSheet.js";
 import sfManeuverSheet from "./modules/sheets/sfManeuverSheet.js";
 import sfComboSheet from "./modules/sheets/sfComboSheet.js";
 import sfCircleSheet from "./modules/sheets/sfCircleSheet.js";
+import ExperienceCalculator from "./modules/apps/experienceCalculator.js";
 import { setUpBackgrounds } from "./modules/objects/backgroundMigration.js";
 import { registerBackgroundSettings } from "./modules/objects/backgroundLibrary.js";
 import { sfvttInit, registerInitiativeHooks } from "./modules/combat/initiative.js";
@@ -18,7 +19,7 @@ Hooks.once("init", async () => {
     CONFIG.SFVTT = SFVTT;
     CONFIG.INIT = true;
     CONFIG.Actor.documentClass = sfActor;
-    game.sfvtt = { initiative: sfvttInit };
+    game.sfvtt = { initiative: sfvttInit, openExperienceCalculator: () => ExperienceCalculator.open() };
 
     // Register the custom sheets and unregister the start sheets
     // Items.unregisterSheet("core", ItemSheet);
@@ -179,7 +180,10 @@ function preloadHandlebarsTemplates() {
 function registerHandlebarsHelpers() {
     Handlebars.registerHelper("equals", function(v1, v2) { return (v1 === v2) });
     Handlebars.registerHelper("contains", function(element, search) { return element.includes(search) });
-    Handlebars.registerHelper("concat", function(s1, s2, s3 = "") { return s1 + s2 + s3 });
+    Handlebars.registerHelper("concat", function(s1, s2, s3) {
+        // With two texts, the third argument is Handlebars' options object
+        return s1 + s2 + (typeof s3 === "object" ? "" : s3 ?? "");
+    });
     Handlebars.registerHelper("isGreater", function(p1, p2) { return (p1 > p2) });
     Handlebars.registerHelper("isEqualOrGreater", function(p1, p2) { return (p1 >= p2) });
     Handlebars.registerHelper("ifOR", function(conditional1, conditional2) { return (conditional || conditional) });

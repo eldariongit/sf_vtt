@@ -92,6 +92,9 @@ class DiceToolsButton extends Application {
       game.actors.get(ev.currentTarget.dataset.actorId)?.sheet.render(true);
     });
 
+    // The calculator is an ES module, so it is reached through game.sfvtt
+    html.find(".launcher-experience").click(() => game.sfvtt?.openExperienceCalculator());
+
     html.find(".launcher-button").click(() => {
       if (!game.diceTools) {
         game.diceTools = new DiceTools();

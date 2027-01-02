@@ -11,3 +11,4 @@
 - **Resource manager:** `followSelectedTokens()` refreshes it through Foundry hooks (`controlToken`, `updateActor`, `updateToken`, `updateActorDelta`). `activateListeners` runs on every render, so any hook registered there must be removed first.
 - **Game date:** shown above the launcher button (`utils-app-btn.js`), stored as ISO text in the world setting `sf_vtt.gameDate`. `showDate()` updates the window in place; do not re-render it on change, the GM may still be typing.
 - **Character buttons:** below the launcher button, one per owned actor, players only. Actor hooks re-render the window through `refreshCharacters()`.
+- **Experience calculator:** `experienceCalculator.js` is an ES module and ApplicationV2, unlike the two classic scripts; the launcher reaches it through `game.sfvtt.openExperienceCalculator()`. Costs and limits are in `modules/objects/experience.js`.
